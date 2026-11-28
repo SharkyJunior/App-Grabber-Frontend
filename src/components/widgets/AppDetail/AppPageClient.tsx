@@ -8,7 +8,7 @@ import { Error as ErrorView } from "@/components/ui/Error";
 import { AppHeader } from "./AppHeader";
 import { AppDetailView } from "./AppDetailView";
 import { useRouter } from "next/navigation";
-import { StoreKind } from "./types";
+import { STORE_LABELS, StoreKind } from "./types";
 import { CompareSelectButton } from "./CompareSelectButton";
 import { CodeIcon } from "@/components/icons";
 
@@ -29,11 +29,6 @@ type Result = {
   error: string | null;
 };
 
-const STORE_LABELS: Record<StoreKind, string> = {
-  google_play: "Google Play",
-  rustore: "RuStore",
-};
-
 export function AppPageClient({ packageName }: Props) {
   const router = useRouter();
   const [result, setResult] = useState<Result | null>(null);
@@ -49,7 +44,7 @@ export function AppPageClient({ packageName }: Props) {
     let cancelled = false;
     const controller = new AbortController();
 
-    const stores: readonly StoreKind[] = ["google_play", "rustore"];
+    const stores: readonly StoreKind[] = ["google_play", "rustore", "apkpure"];
 
     async function load() {
       const results = await Promise.allSettled(
@@ -184,7 +179,7 @@ export function AppPageClient({ packageName }: Props) {
         <button
           type="button"
           onClick={() => router.back()}
-          className="inline-flex min-h-11 items-center gap-1 rounded-sm hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background lg:min-h-0"
+          className="inline-flex min-h-11 items-center gap-1 rounded-sm cursor-pointer hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background lg:min-h-0"
         >
           <ChevronLeft className="h-4 w-4 shrink-0" />
           Назад
@@ -198,7 +193,7 @@ export function AppPageClient({ packageName }: Props) {
           <button
             type="button"
             onClick={handleExportJson}
-            className="inline-flex min-h-11 items-center gap-1 rounded-sm text-sm hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background lg:min-h-0"
+            className="inline-flex min-h-11 items-center gap-1 rounded-sm text-sm cursor-pointer hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background lg:min-h-0"
           >
             <CodeIcon className="h-4 w-4 shrink-0" />
             Экспорт JSON

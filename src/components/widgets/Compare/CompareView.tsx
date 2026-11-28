@@ -200,7 +200,7 @@ function CompareSkeleton() {
           <div
             key={index}
             className={cn(
-              "h-72 w-[180px] shrink-0 animate-pulse rounded-xl bg-surface-muted sm:w-[220px]",
+              "h-72 w-45 shrink-0 animate-pulse rounded-xl bg-surface-muted sm:w-55",
               index === 2 && "hidden sm:block",
             )}
           />

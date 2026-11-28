@@ -28,11 +28,7 @@ type Props = {
   className?: string;
 };
 
-export function CompareSelectButton({
-  packageName,
-  stores,
-  className,
-}: Props) {
+export function CompareSelectButton({ packageName, stores, className }: Props) {
   const router = useRouter();
   const pathname = usePathname();
 
@@ -190,7 +186,7 @@ export function CompareSelectButton({
   if (stores.length === 0) return null;
 
   return (
-    <div className={cn("relative", className)}>
+    <div className={cn("relative flex items-center", className)}>
       <button
         ref={triggerRef}
         type="button"
@@ -202,7 +198,7 @@ export function CompareSelectButton({
         onClick={toggleOpen}
         onKeyDown={handleTriggerKeyDown}
         className={cn(
-          "inline-flex min-h-11 shrink-0 items-center gap-1 rounded-sm text-sm text-accent transition-colors",
+          "inline-flex min-h-11 shrink-0 items-center gap-1 rounded-sm text-sm text-accent transition-colors cursor-pointer",
           "hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background",
           "lg:min-h-0",
           "disabled:cursor-not-allowed disabled:opacity-50",
@@ -241,7 +237,7 @@ export function CompareSelectButton({
                 }
                 onClick={() => void handleSelect(option.store)}
                 className={cn(
-                  "flex min-h-11 w-full items-center gap-3 rounded-lg px-3 py-2 text-left text-sm font-medium transition-colors",
+                  "flex min-h-11 w-full items-center gap-3 rounded-lg px-3 py-2 text-left text-sm font-medium transition-colors cursor-pointer",
                   "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-card",
                   added
                     ? "cursor-not-allowed text-muted-text"

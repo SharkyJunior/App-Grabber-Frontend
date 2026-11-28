@@ -39,12 +39,17 @@ export async function getApp(
 
 export async function search(
   query: string,
+  stores: string,
   headers: HeadersInit = {},
 ): Promise<AppSearchResult | null> {
-  const res = await fetch(
-    `${API_BASE}/api/search?q=${encodeURIComponent(query)}`,
-    { cache: "no-store", headers },
-  );
+  const params = new URLSearchParams({
+    q: query,
+    stores: stores,
+  });
+  const res = await fetch(`${API_BASE}/api/search?${params}`, {
+    cache: "no-store",
+    headers,
+  });
 
   if (res.status === 401) throw await readError(res);
   if (res.status === 502) return null;

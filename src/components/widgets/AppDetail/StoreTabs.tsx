@@ -24,7 +24,7 @@ export function StoreTabs({
     <div
       role="tablist"
       className={cn(
-        "flex w-full items-center overflow-x-auto border-b border-border [scrollbar-width:none] [&::-webkit-scrollbar]:hidden",
+        "flex w-full items-center overflow-x-auto border-b border-border scrollbar-none [&::-webkit-scrollbar]:hidden",
         isCompact ? "gap-5 px-0" : "gap-10 px-2",
         className,
       )}

@@ -9,7 +9,8 @@ import { useSearchStore } from "@/stores/useSearchStore";
 import { useRouter } from "next/navigation";
 
 export default function Home() {
-  const { queryHistory, runSearch, setQuery, clearHistory } = useSearchStore();
+  const { queryHistory, runSearch, setQuery, clearHistory, selectedStores } =
+    useSearchStore();
   const router = useRouter();
 
   return (
@@ -18,8 +19,8 @@ export default function Home() {
         Найдите приложение сразу в нескольких магазинах
       </h1>
       <h2 className="text-muted-text w-full max-w-2xl text-base font-medium text-pretty sm:text-lg">
-        Вставьте package name, ссылку на карточку или название. Мы соберём данные
-        и сопоставим их между магазинами.
+        Вставьте package name, ссылку на карточку или название. Мы соберём
+        данные и сопоставим их между магазинами.
       </h2>
 
       <SearchWidget className="mt-4 mb-2 w-full" />
@@ -32,7 +33,7 @@ export default function Home() {
             if (isValidPackageName(p)) {
               router.push(`/apps/${p}`);
             } else {
-              runSearch(p);
+              runSearch(p, selectedStores);
             }
           }}
           onClearHistory={clearHistory}

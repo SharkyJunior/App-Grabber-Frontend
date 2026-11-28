@@ -3,6 +3,7 @@
 
 import { cn } from "@/lib/utils";
 import { StoreName } from "@/stores/useSearchStore";
+import { STORE_LABELS } from "../widgets/AppDetail/types";
 
 export type TagSelectProps = {
   options: StoreName[];
@@ -35,7 +36,7 @@ export function TagSelect({
                 : "bg-card text-foreground border-border hover:border-border-strong",
             )}
           >
-            {option}
+            {STORE_LABELS[option]}
           </button>
         );
       })}

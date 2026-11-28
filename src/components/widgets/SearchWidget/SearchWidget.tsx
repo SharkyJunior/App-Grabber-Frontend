@@ -54,7 +54,7 @@ export default function SearchWidget({
       return;
     }
 
-    runSearch(q);
+    runSearch(q, selectedStores);
   }
 
   function handleQueryChange(value: string) {
@@ -70,10 +70,7 @@ export default function SearchWidget({
         className,
       )}
     >
-      <form
-        onSubmit={handleSubmit}
-        className="flex flex-col gap-2 sm:flex-row"
-      >
+      <form onSubmit={handleSubmit} className="flex flex-col gap-2 sm:flex-row">
         <Input
           value={query}
           onChange={(e) => handleQueryChange(e.target.value)}
@@ -97,8 +94,9 @@ export default function SearchWidget({
 
       <div className="flex flex-row flex-wrap items-center gap-x-4 gap-y-2">
         <p className="shrink-0 text-sm text-muted-text">Искать в:</p>
+        {/* Add "apkpure" when backend is done */}
         <TagSelect
-          options={["Google Play", "RuStore"]}
+          options={["google_play", "rustore"]}
           selected={selectedStores}
           onChange={toggleStore}
         />

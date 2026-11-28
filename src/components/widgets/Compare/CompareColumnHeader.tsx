@@ -1,9 +1,6 @@
 import { CloseIcon } from "@/components/icons";
 import type { CompareItem } from "@/lib/api/compare";
-import {
-  getStatusMessage,
-  getStoreLabel,
-} from "@/lib/compare-utils";
+import { getStatusMessage, getStoreLabel } from "@/lib/compare-utils";
 import { cn } from "@/lib/utils";
 
 type Props = {
@@ -29,7 +26,7 @@ export function CompareColumnHeader({
     <th
       scope="col"
       onMouseEnter={onHover}
-      className="group min-w-[200px] border-b border-r border-border bg-card p-3 align-top text-left font-normal sm:min-w-[220px]"
+      className="group min-w-50 border-b border-r border-border bg-card p-3 align-top text-left font-normal sm:min-w-55"
     >
       <div className="flex items-start justify-between gap-2">
         {app?.icon_url ? (
