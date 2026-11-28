@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useId, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { cn } from "@/lib/utils";
 import { useAuthStore } from "@/stores/useAuthStore";
 import { Button } from "@/components/ui/Button";
@@ -11,6 +11,7 @@ import { CloseIcon, MenuIcon } from "@/components/icons";
 export type MobileMenuItem = {
   href: string;
   label: string;
+  badge?: ReactNode;
 };
 
 export type MobileMenuProps = {
@@ -162,14 +163,17 @@ export function MobileMenu({ items }: MobileMenuProps) {
                         onClick={() => setOpen(false)}
                         aria-current={active ? "page" : undefined}
                         className={cn(
-                          "flex min-h-11 items-center rounded-xl px-4 py-2 text-base font-semibold transition-colors",
+                          "flex min-h-11 items-center gap-2 rounded-xl px-4 py-2 text-base font-semibold transition-colors",
                           "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background",
                           active
                             ? "bg-accent-subtle text-accent"
                             : "text-foreground hover:bg-surface-hover",
                         )}
                       >
-                        {item.label}
+                        <span className="min-w-0">{item.label}</span>
+                        {item.badge && (
+                          <span className="ml-auto shrink-0">{item.badge}</span>
+                        )}
                       </Link>
                     </li>
                   );

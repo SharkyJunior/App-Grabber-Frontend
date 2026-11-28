@@ -9,8 +9,8 @@ import { AppHeader } from "./AppHeader";
 import { AppDetailView } from "./AppDetailView";
 import { useRouter } from "next/navigation";
 import { StoreKind } from "./types";
-import { CodeIcon, CompareIcon } from "@/components/icons";
-import { showToast } from "../ToastProvider/toast-manager";
+import { CompareSelectButton } from "./CompareSelectButton";
+import { CodeIcon } from "@/components/icons";
 
 type Props = {
   packageName: string;
@@ -172,11 +172,11 @@ export function AppPageClient({ packageName }: Props) {
     URL.revokeObjectURL(url);
   };
 
-  const handleAddToCompare = () => {
-    showToast("Приложение добавлено в сравнение", "info");
-  };
-
   const availableStores = apps.map((app) => STORE_LABELS[app.store]);
+  const compareStores = apps.map((app) => ({
+    store: app.store,
+    label: STORE_LABELS[app.store],
+  }));
 
   return (
     <main className="mx-auto w-full max-w-6xl px-4 py-6 sm:px-8 lg:px-16 lg:py-8">
@@ -191,14 +191,10 @@ export function AppPageClient({ packageName }: Props) {
         </button>
 
         <div className="flex flex-wrap items-center gap-x-5 gap-y-1">
-          <button
-            type="button"
-            onClick={handleAddToCompare}
-            className="inline-flex min-h-11 items-center gap-1 rounded-sm text-sm hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background lg:min-h-0"
-          >
-            <CompareIcon className="h-4 w-4 shrink-0" />
-            Сравнить
-          </button>
+          <CompareSelectButton
+            packageName={primary.data.package_name}
+            stores={compareStores}
+          />
           <button
             type="button"
             onClick={handleExportJson}

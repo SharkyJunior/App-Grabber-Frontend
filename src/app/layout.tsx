@@ -11,6 +11,9 @@ import { ThemeToggle } from "@/components/ui/ThemeToggle";
 import { ToastProvider } from "@/components/widgets/ToastProvider/ToastProvider";
 import { ThemeInitScript } from "@/components/widgets/ThemeInitScript/ThemeInitScript";
 import { MobileMenu } from "@/components/widgets/MobileMenu/MobileMenu";
+import { CompareCountBadge } from "@/components/widgets/Compare/CompareCountBadge";
+import { CompareCountSync } from "@/components/widgets/Compare/CompareCountSync";
+import { CompareHeaderLink } from "@/components/widgets/Compare/CompareHeaderLink";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -36,7 +39,7 @@ export const viewport: Viewport = {
 
 const NAV_ITEMS = [
   { href: "/", label: "Поиск" },
-  { href: "/compare", label: "Сравнение" },
+  { href: "/compare", label: "Сравнение", badge: <CompareCountBadge /> },
   { href: "/statuses", label: "Состояния" },
 ];
 
@@ -77,6 +80,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               <Tabs items={NAV_ITEMS} className="hidden lg:flex" />
             </Suspense>
             <ThemeToggle />
+            <CompareHeaderLink className="lg:hidden" />
             <UserMenu />
             <MobileMenu items={NAV_ITEMS} />
           </div>
@@ -84,6 +88,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <ToastProvider>{children}</ToastProvider>
 
         <SessionManager />
+        <CompareCountSync />
 
         <footer></footer>
       </body>
