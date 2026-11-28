@@ -1,4 +1,4 @@
-export type StoreKind = "google_play" | "rustore" | "apkpure";
+import { StoreKind } from "@/lib/api/apps";
 
 export const STORE_LABELS: Record<StoreKind, string> = {
   google_play: "Google Play",

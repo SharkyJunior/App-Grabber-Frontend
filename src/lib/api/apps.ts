@@ -1,5 +1,13 @@
 import { API_BASE, readError } from "./client";
 
+export type StoreKind = "google_play" | "rustore" | "apkpure";
+
+export type StoreResult = {
+  store: StoreKind;
+  package_name: string;
+  status: string;
+};
+
 export type App = {
   package_name: string;
   store_url: string;
@@ -9,6 +17,7 @@ export type App = {
   category: string;
   rating: number;
   age_rating: string;
+  stores: StoreResult[];
 };
 
 export type AppSearchResult = {

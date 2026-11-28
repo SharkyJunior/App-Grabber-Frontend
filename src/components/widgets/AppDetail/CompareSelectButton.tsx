@@ -15,7 +15,7 @@ import { cn } from "@/lib/utils";
 import { useAuthStore } from "@/stores/useAuthStore";
 import { useCompareStore } from "@/stores/useCompareStore";
 import { showToast } from "../ToastProvider/toast-manager";
-import type { StoreKind } from "./types";
+import { StoreKind } from "@/lib/api/apps";
 
 export type CompareStoreOption = {
   store: StoreKind;

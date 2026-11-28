@@ -1,7 +1,7 @@
 "use client";
 
+import { StoreKind } from "@/lib/api/apps";
 import { cn } from "@/lib/utils";
-import { StoreKind } from "./types";
 
 type StoreTabsProps = {
   stores: { value: StoreKind; label: string }[];

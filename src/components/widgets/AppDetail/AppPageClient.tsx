@@ -2,13 +2,13 @@
 
 import { useEffect, useState } from "react";
 import { authFetch } from "@/lib/api/authFetch";
-import type { App } from "@/lib/api/apps";
+import type { App, StoreKind } from "@/lib/api/apps";
 import { Spinner } from "@/components/ui/Spinner";
 import { Error as ErrorView } from "@/components/ui/Error";
 import { AppHeader } from "./AppHeader";
 import { AppDetailView } from "./AppDetailView";
 import { useRouter } from "next/navigation";
-import { STORE_LABELS, StoreKind } from "./types";
+import { STORE_LABELS } from "./types";
 import { CompareSelectButton } from "./CompareSelectButton";
 import { CodeIcon } from "@/components/icons";
 

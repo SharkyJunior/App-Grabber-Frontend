@@ -2,9 +2,8 @@
 
 import { Fragment, useState, type CSSProperties, type ReactNode } from "react";
 import { cn, useWindowWidth } from "@/lib/utils";
-import type { App } from "@/lib/api/apps";
+import type { App, StoreKind } from "@/lib/api/apps";
 import { StoreTabs } from "./StoreTabs";
-import { StoreKind } from "./types";
 
 const MAX_RATING = 5;
 
