@@ -131,7 +131,7 @@ export function AppPageClient({ packageName }: Props) {
 
   if (loading) {
     return (
-      <main className="mx-auto flex w-full max-w-6xl justify-center px-16 py-8">
+      <main className="mx-auto flex w-full max-w-6xl justify-center px-4 py-8 sm:px-8 lg:px-16">
         <Spinner />
       </main>
     );
@@ -139,7 +139,7 @@ export function AppPageClient({ packageName }: Props) {
 
   if (notFound) {
     return (
-      <main className="mx-auto w-full max-w-6xl px-16 py-8">
+      <main className="mx-auto w-full max-w-6xl px-4 py-8 sm:px-8 lg:px-16">
         <p className="text-muted-text">Приложение не найдено.</p>
       </main>
     );
@@ -147,7 +147,7 @@ export function AppPageClient({ packageName }: Props) {
 
   if (error !== null) {
     return (
-      <main className="mx-auto w-full max-w-6xl px-16 py-8">
+      <main className="mx-auto w-full max-w-6xl px-4 py-8 sm:px-8 lg:px-16">
         <ErrorView text={error} />
       </main>
     );
@@ -179,31 +179,34 @@ export function AppPageClient({ packageName }: Props) {
   const availableStores = apps.map((app) => STORE_LABELS[app.store]);
 
   return (
-    <main className="mx-auto w-full max-w-6xl px-16 py-8">
-      <div className="mb-4 inline-flex items-center justify-between text-base text-accent w-full">
-        <div
+    <main className="mx-auto w-full max-w-6xl px-4 py-6 sm:px-8 lg:px-16 lg:py-8">
+      <div className="mb-4 flex w-full flex-wrap items-center justify-between gap-x-4 gap-y-1 text-base text-accent">
+        <button
+          type="button"
           onClick={() => router.back()}
-          className="flex items-center gap-1 hover:underline cursor-pointer"
+          className="inline-flex min-h-11 items-center gap-1 rounded-sm hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background lg:min-h-0"
         >
-          <ChevronLeft className="h-4 w-4" />
+          <ChevronLeft className="h-4 w-4 shrink-0" />
           Назад
-        </div>
+        </button>
 
-        <div className="flex gap-5">
-          <div
+        <div className="flex flex-wrap items-center gap-x-5 gap-y-1">
+          <button
+            type="button"
             onClick={handleAddToCompare}
-            className="flex items-center gap-1 hover:underline cursor-pointer text-sm"
+            className="inline-flex min-h-11 items-center gap-1 rounded-sm text-sm hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background lg:min-h-0"
           >
-            <CompareIcon className="h-4 w-4" />
+            <CompareIcon className="h-4 w-4 shrink-0" />
             Сравнить
-          </div>
-          <div
+          </button>
+          <button
+            type="button"
             onClick={handleExportJson}
-            className="flex items-center gap-1 hover:underline cursor-pointer text-sm"
+            className="inline-flex min-h-11 items-center gap-1 rounded-sm text-sm hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background lg:min-h-0"
           >
-            <CodeIcon className="h-4 w-4" />
+            <CodeIcon className="h-4 w-4 shrink-0" />
             Экспорт JSON
-          </div>
+          </button>
         </div>
       </div>
 

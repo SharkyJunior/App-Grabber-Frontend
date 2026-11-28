@@ -28,7 +28,7 @@ export function TagSelect({
             onClick={() => onChange(option)}
             aria-pressed={isSelected}
             className={cn(
-              "px-4 py-1.5 rounded-full text-sm font-medium transition",
+              "min-h-11 px-4 py-1.5 rounded-full text-sm font-medium transition lg:min-h-0",
               "border focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/30",
               isSelected
                 ? "bg-accent-subtle text-accent border-accent"

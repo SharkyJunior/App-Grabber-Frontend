@@ -50,12 +50,12 @@ export function ToastProvider({ children }: { children: ReactNode }) {
     <ToastContext.Provider value={{ toast }}>
       {children}
 
-      <div className="pointer-events-none fixed bottom-6 right-6 z-50 flex flex-col gap-2">
+      <div className="pointer-events-none fixed inset-x-4 bottom-[calc(1rem+env(safe-area-inset-bottom))] z-50 flex flex-col gap-2 sm:inset-x-auto sm:bottom-6 sm:right-6 sm:max-w-sm">
         {toasts.map((t) => (
           <div
             key={t.id}
             className={cn(
-              "pointer-events-auto flex items-center justify-between gap-4 rounded-xl border px-4 py-3 text-sm font-medium shadow-lg transition-all animate-in slide-in-from-bottom-5 fade-in duration-200",
+              "pointer-events-auto flex w-full min-w-0 items-center justify-between gap-3 rounded-xl border px-4 py-3 text-sm font-medium shadow-lg transition-all animate-in slide-in-from-bottom-5 fade-in duration-200",
 
               t.variant === "info" &&
                 "border-info-border bg-info-subtle text-info",
@@ -67,13 +67,13 @@ export function ToastProvider({ children }: { children: ReactNode }) {
                 "border-warning-border bg-warning-subtle text-warning",
             )}
           >
-            <span>{t.message}</span>
+            <span className="min-w-0 wrap-break-word">{t.message}</span>
 
             <button
               onClick={() =>
                 setToasts((prev) => prev.filter((x) => x.id !== t.id))
               }
-              className="opacity-70 transition-opacity hover:opacity-100 focus:outline-none focus:ring-2 focus:ring-current focus:ring-offset-1 focus:ring-offset-transparent"
+              className="relative shrink-0 opacity-70 transition-opacity after:absolute after:-inset-2 after:content-[''] hover:opacity-100 focus-visible:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-current focus-visible:ring-offset-1 focus-visible:ring-offset-transparent"
               aria-label="Закрыть"
             >
               <svg viewBox="0 0 20 20" fill="currentColor" className="h-4 w-4">

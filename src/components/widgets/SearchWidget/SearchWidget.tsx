@@ -66,21 +66,28 @@ export default function SearchWidget({
   return (
     <section
       className={cn(
-        "flex flex-col gap-4 rounded-xl border border-border bg-card p-6 shadow-sm",
+        "flex flex-col gap-4 rounded-xl border border-border bg-card p-4 shadow-sm sm:p-6",
         className,
       )}
     >
-      <form onSubmit={handleSubmit} className="flex gap-2">
+      <form
+        onSubmit={handleSubmit}
+        className="flex flex-col gap-2 sm:flex-row"
+      >
         <Input
           value={query}
           onChange={(e) => handleQueryChange(e.target.value)}
           placeholder={placeholder}
-          className="flex-1"
+          className="min-w-0 flex-1 text-base"
         />
         {busy ? (
           <Spinner className="self-center" />
         ) : (
-          <Button type="submit" disabled={isPending}>
+          <Button
+            type="submit"
+            disabled={isPending}
+            className="w-full shrink-0 sm:w-auto"
+          >
             Поиск
           </Button>
         )}
@@ -88,8 +95,8 @@ export default function SearchWidget({
 
       {error !== null && <Error text={error} />}
 
-      <div className="flex flex-row align-middle gap-4">
-        <p className="text-sm text-muted-text self-center">Искать в:</p>
+      <div className="flex flex-row flex-wrap items-center gap-x-4 gap-y-2">
+        <p className="shrink-0 text-sm text-muted-text">Искать в:</p>
         <TagSelect
           options={["Google Play", "RuStore"]}
           selected={selectedStores}

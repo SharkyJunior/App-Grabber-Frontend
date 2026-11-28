@@ -26,63 +26,66 @@ export function ResultCard({
   return (
     <article
       className={cn(
-        "flex flex-col items-start gap-6 rounded-2xl border border-border bg-card p-6",
+        "rounded-2xl border border-border bg-card p-4 sm:p-6",
         className,
       )}
     >
-      <div className="flex w-full min-w-0 flex-row gap-5">
-        {app.icon_url ? (
-          <Image
-            className="shrink-0 self-start rounded-2xl shadow-lg"
-            src={app.icon_url}
-            width={96}
-            height={96}
-            alt=""
-          />
-        ) : (
-          <div
-            className={cn(
-              "flex h-24 w-24 shrink-0 items-center justify-center rounded-2xl",
-              "bg-accent-subtle text-4xl font-bold text-accent",
-            )}
-            aria-hidden="true"
-          >
-            {app.name[0]}
-          </div>
-        )}
+      <div className="flex w-full min-w-0 flex-col gap-4 sm:flex-row sm:items-start sm:gap-5">
+        <div className="flex w-full min-w-0 flex-1 flex-row gap-3 sm:gap-5">
+          {app.icon_url ? (
+            <Image
+              className="h-16 w-16 shrink-0 self-start rounded-2xl shadow-lg sm:h-24 sm:w-24"
+              src={app.icon_url}
+              width={96}
+              height={96}
+              alt=""
+            />
+          ) : (
+            <div
+              className={cn(
+                "flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl text-2xl font-bold sm:h-24 sm:w-24 sm:text-4xl",
+                "bg-accent-subtle text-accent",
+              )}
+              aria-hidden="true"
+            >
+              {app.name[0]}
+            </div>
+          )}
 
-        <div className="flex min-w-0 flex-1 flex-col gap-3">
-          <div className="flex min-w-0 flex-col">
-            <h3 className="truncate text-2xl font-bold leading-tight text-foreground">
-              {app.name}
-            </h3>
-            <p className="truncate text-base text-muted-text">
-              {app.developer}
-            </p>
-          </div>
+          <div className="flex min-w-0 flex-1 flex-col gap-2 sm:gap-3">
+            <div className="flex min-w-0 flex-col">
+              <h3 className="line-clamp-2 text-lg font-bold leading-tight text-foreground sm:line-clamp-none sm:truncate sm:text-2xl">
+                {app.name}
+              </h3>
+              <p className="line-clamp-2 text-sm text-muted-text sm:line-clamp-none sm:truncate sm:text-base">
+                {app.developer}
+              </p>
+            </div>
 
-          <div className="flex min-w-0 flex-wrap items-center gap-3">
-            <span className="truncate font-mono text-base text-foreground">
-              {app.package_name}
+            <div className="flex min-w-0 flex-wrap items-center gap-2 sm:gap-3">
+              <span className="break-all font-mono text-sm text-foreground sm:truncate sm:text-base">
+                {app.package_name}
+              </span>
+              <span className="shrink-0 rounded-full bg-surface-muted px-3 py-1 text-xs text-muted-text sm:text-sm">
+                {app.category}
+              </span>
+            </div>
+
+            <span className="flex items-center gap-1 text-sm text-foreground sm:text-base">
+              <StarIcon className="h-4 w-4 text-rating sm:h-5 sm:w-5" />
+              {app.rating.toString().replace(".", ",")}
             </span>
-            <span className="shrink-0 rounded-full bg-surface-muted px-3 py-1 text-sm text-muted-text">
-              {app.category}
-            </span>
           </div>
-
-          <span className="flex items-center gap-1 text-base text-foreground">
-            <StarIcon className="h-5 w-5 text-rating" />
-            {app.rating.toString().replace(".", ",")}
-          </span>
         </div>
 
-        <div className="flex shrink-0 flex-col gap-2 self-start sm:flex-row sm:items-center">
+        <div className="flex w-full shrink-0 flex-col gap-2 sm:w-auto sm:flex-row sm:items-center sm:self-start">
           <Link
             href={`/apps/${app.package_name}`}
             //target="_blank"
             onClick={pushCurrentHistory}
+            className="w-full sm:w-auto"
           >
-            <Button className="bg-accent px-6 py-3 text-base font-bold text-accent-foreground hover:bg-accent-hover">
+            <Button className="w-full bg-accent px-6 py-3 text-base font-bold text-accent-foreground hover:bg-accent-hover sm:w-auto">
               Открыть
             </Button>
           </Link>
@@ -90,7 +93,7 @@ export function ResultCard({
           {variant === "favorite" && (
             <Button
               onClick={handleRemoveFromFavs}
-              className="border border-error bg-card px-6 py-3 text-base font-bold text-error hover:bg-error/10"
+              className="w-full border border-error bg-card px-6 py-3 text-base font-bold text-error hover:bg-error/10 sm:w-auto"
             >
               Удалить
             </Button>

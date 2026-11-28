@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { Geist, Geist_Mono } from "next/font/google";
@@ -10,6 +10,7 @@ import { Suspense } from "react";
 import { ThemeToggle } from "@/components/ui/ThemeToggle";
 import { ToastProvider } from "@/components/widgets/ToastProvider/ToastProvider";
 import { ThemeInitScript } from "@/components/widgets/ThemeInitScript/ThemeInitScript";
+import { MobileMenu } from "@/components/widgets/MobileMenu/MobileMenu";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -25,6 +26,12 @@ export const metadata: Metadata = {
   title: "App Grabber",
   description:
     "Search any app and compare the results from different app stores",
+};
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
 };
 
 const NAV_ITEMS = [
@@ -49,27 +56,29 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className="min-h-full flex flex-col bg-background text-foreground font-sans">
         <ThemeInitScript script={themeScript} />
-        <header className="sticky top-0 z-10 h-16 bg-surface border-b border-border">
-          <div className="mx-auto flex h-full w-full max-w-7xl items-center gap-10 px-4 sm:px-8 lg:px-16">
-            <div className="flex items-center gap-4">
+        <header className="sticky top-0 z-10 h-[calc(4rem+env(safe-area-inset-top))] border-b border-border bg-surface pt-[env(safe-area-inset-top)]">
+          <div className="mx-auto flex h-full w-full max-w-7xl items-center gap-3 px-4 sm:gap-4 sm:px-8 lg:gap-10 lg:px-16">
+            <div className="flex min-w-0 items-center gap-2 sm:gap-4">
               <Image
                 src="/icon.svg"
                 width={32}
                 height={32}
                 alt="App Grabber Icon"
+                className="shrink-0"
               />
               <Link
                 href="/"
-                className="self-center text-[20px] font-medium text-foreground hover:text-accent transition-colors"
+                className="hidden self-center whitespace-nowrap text-[20px] font-medium text-foreground hover:text-accent transition-colors sm:inline"
               >
                 App Grabber
               </Link>
             </div>
             <Suspense fallback={null}>
-              <Tabs items={NAV_ITEMS} />
+              <Tabs items={NAV_ITEMS} className="hidden lg:flex" />
             </Suspense>
             <ThemeToggle />
             <UserMenu />
+            <MobileMenu items={NAV_ITEMS} />
           </div>
         </header>
         <ToastProvider>{children}</ToastProvider>
