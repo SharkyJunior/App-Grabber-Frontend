@@ -73,9 +73,6 @@ type AppHeaderProps = {
   availableStores?: string[];
   notFoundStores?: string[];
   onSave?: () => void;
-  onExportJson?: () => void;
-  onCompare?: () => void;
-  compareLabel?: string;
   className?: string;
 };
 
@@ -87,7 +84,6 @@ export function AppHeader({
   iconUrl = null,
   availableStores = [],
   notFoundStores = [],
-  onExportJson,
   className,
 }: AppHeaderProps) {
   useCopyAnimationStyles();
@@ -154,22 +150,6 @@ export function AppHeader({
             );
           })}
         </div>
-      </div>
-
-      <div className="flex shrink-0 items-center gap-3">
-        <Button
-          onClick={onExportJson}
-          className="border border-strong bg-card px-4 py-2 text-base font-medium text-accent hover:bg-accent-subtle gap-2"
-        >
-          <CodeIcon />
-          Экспорт JSON
-        </Button>
-        {/*<Button
-          onClick={onCompare}
-          className="border-2 border-accent bg-card px-6 py-3 text-base font-bold text-accent hover:bg-accent-subtle"
-        >
-          {compareLabel}
-        </Button>*/}
       </div>
     </section>
   );

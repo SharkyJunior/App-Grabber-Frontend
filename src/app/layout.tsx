@@ -29,7 +29,7 @@ export const metadata: Metadata = {
 
 const NAV_ITEMS = [
   { href: "/", label: "Поиск" },
-  //{ href: "/compare", label: "Сравнение" },
+  { href: "/compare", label: "Сравнение" },
   { href: "/statuses", label: "Состояния" },
 ];
 

@@ -9,6 +9,8 @@ import { AppHeader } from "./AppHeader";
 import { AppDetailView } from "./AppDetailView";
 import { useRouter } from "next/navigation";
 import { StoreKind } from "./types";
+import { CodeIcon, CompareIcon } from "@/components/icons";
+import { showToast } from "../ToastProvider/toast-manager";
 
 type Props = {
   packageName: string;
@@ -170,16 +172,39 @@ export function AppPageClient({ packageName }: Props) {
     URL.revokeObjectURL(url);
   };
 
+  const handleAddToCompare = () => {
+    showToast("Приложение добавлено в сравнение", "info");
+  };
+
   const availableStores = apps.map((app) => STORE_LABELS[app.store]);
 
   return (
     <main className="mx-auto w-full max-w-6xl px-16 py-8">
-      <div
-        onClick={() => router.back()}
-        className="mb-4 inline-flex items-center gap-2 text-base text-accent hover:underline cursor-pointer"
-      >
-        <ChevronLeft className="h-4 w-4" />
-        Назад
+      <div className="mb-4 inline-flex items-center justify-between text-base text-accent w-full">
+        <div
+          onClick={() => router.back()}
+          className="flex items-center gap-1 hover:underline cursor-pointer"
+        >
+          <ChevronLeft className="h-4 w-4" />
+          Назад
+        </div>
+
+        <div className="flex gap-5">
+          <div
+            onClick={handleAddToCompare}
+            className="flex items-center gap-1 hover:underline cursor-pointer text-sm"
+          >
+            <CompareIcon className="h-4 w-4" />
+            Сравнить
+          </div>
+          <div
+            onClick={handleExportJson}
+            className="flex items-center gap-1 hover:underline cursor-pointer text-sm"
+          >
+            <CodeIcon className="h-4 w-4" />
+            Экспорт JSON
+          </div>
+        </div>
       </div>
 
       <AppHeader
@@ -190,7 +215,6 @@ export function AppPageClient({ packageName }: Props) {
         iconUrl={primary.data.icon_url}
         availableStores={availableStores}
         notFoundStores={notFoundStores.map((s) => STORE_LABELS[s])}
-        onExportJson={handleExportJson}
       />
 
       <div className="mt-8">
