@@ -55,6 +55,12 @@ export function FavoriteButton({ packageName }: Props) {
       if (res.ok) setIsFavorite(!isFavorite);
     } finally {
       setBusy(false);
+
+      if (!isFavorite) {
+        showToast("Приложение добавлено в избранное", "success");
+      } else {
+        showToast("Приложение удалено из избранного", "success");
+      }
     }
   };
 

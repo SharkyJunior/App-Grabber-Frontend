@@ -32,7 +32,7 @@ export function ResultsWidget({ className }: { className?: string }) {
 
   if (searchError) {
     return (
-      <p className={cn("py-8 text-center text-muted-text", className)}>
+      <p className={cn("px-4 py-8 text-center text-muted-text", className)}>
         {searchError}
       </p>
     );
@@ -41,7 +41,10 @@ export function ResultsWidget({ className }: { className?: string }) {
   if (!searchResult || searchResult.results.length === 0)
     return (
       <h3
-        className={cn("p-5 px-10 gap-2 text-[20px] text-muted-text", className)}
+        className={cn(
+          "p-4 px-4 text-lg gap-2 text-muted-text sm:p-5 sm:px-10 sm:text-[20px]",
+          className,
+        )}
       >
         Введите запрос и начните поиск. Здесь появятся результаты
       </h3>

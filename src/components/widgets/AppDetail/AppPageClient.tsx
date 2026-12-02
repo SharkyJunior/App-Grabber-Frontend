@@ -2,13 +2,15 @@
 
 import { useEffect, useState } from "react";
 import { authFetch } from "@/lib/api/authFetch";
-import type { App } from "@/lib/api/apps";
+import type { App, StoreKind } from "@/lib/api/apps";
 import { Spinner } from "@/components/ui/Spinner";
 import { Error as ErrorView } from "@/components/ui/Error";
 import { AppHeader } from "./AppHeader";
 import { AppDetailView } from "./AppDetailView";
 import { useRouter } from "next/navigation";
-import { StoreKind } from "./types";
+import { STORE_LABELS } from "./types";
+import { CompareSelectButton } from "./CompareSelectButton";
+import { CodeIcon } from "@/components/icons";
 
 type Props = {
   packageName: string;
@@ -27,11 +29,6 @@ type Result = {
   error: string | null;
 };
 
-const STORE_LABELS: Record<StoreKind, string> = {
-  google_play: "Google Play",
-  rustore: "RuStore",
-};
-
 export function AppPageClient({ packageName }: Props) {
   const router = useRouter();
   const [result, setResult] = useState<Result | null>(null);
@@ -47,7 +44,7 @@ export function AppPageClient({ packageName }: Props) {
     let cancelled = false;
     const controller = new AbortController();
 
-    const stores: readonly StoreKind[] = ["google_play", "rustore"];
+    const stores: readonly StoreKind[] = ["google_play", "rustore", "apkpure"];
 
     async function load() {
       const results = await Promise.allSettled(
@@ -129,7 +126,7 @@ export function AppPageClient({ packageName }: Props) {
 
   if (loading) {
     return (
-      <main className="mx-auto flex w-full max-w-6xl justify-center px-16 py-8">
+      <main className="mx-auto flex w-full max-w-6xl justify-center px-4 py-8 sm:px-8 lg:px-16">
         <Spinner />
       </main>
     );
@@ -137,7 +134,7 @@ export function AppPageClient({ packageName }: Props) {
 
   if (notFound) {
     return (
-      <main className="mx-auto w-full max-w-6xl px-16 py-8">
+      <main className="mx-auto w-full max-w-6xl px-4 py-8 sm:px-8 lg:px-16">
         <p className="text-muted-text">Приложение не найдено.</p>
       </main>
     );
@@ -145,7 +142,7 @@ export function AppPageClient({ packageName }: Props) {
 
   if (error !== null) {
     return (
-      <main className="mx-auto w-full max-w-6xl px-16 py-8">
+      <main className="mx-auto w-full max-w-6xl px-4 py-8 sm:px-8 lg:px-16">
         <ErrorView text={error} />
       </main>
     );
@@ -171,15 +168,37 @@ export function AppPageClient({ packageName }: Props) {
   };
 
   const availableStores = apps.map((app) => STORE_LABELS[app.store]);
+  const compareStores = apps.map((app) => ({
+    store: app.store,
+    label: STORE_LABELS[app.store],
+  }));
 
   return (
-    <main className="mx-auto w-full max-w-6xl px-16 py-8">
-      <div
-        onClick={() => router.back()}
-        className="mb-4 inline-flex items-center gap-2 text-base text-accent hover:underline cursor-pointer"
-      >
-        <ChevronLeft className="h-4 w-4" />
-        Назад
+    <main className="mx-auto w-full max-w-6xl px-4 py-6 sm:px-8 lg:px-16 lg:py-8">
+      <div className="mb-4 flex w-full flex-wrap items-center justify-between gap-x-4 gap-y-1 text-base text-accent">
+        <button
+          type="button"
+          onClick={() => router.back()}
+          className="inline-flex min-h-11 items-center gap-1 rounded-sm cursor-pointer hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background lg:min-h-0"
+        >
+          <ChevronLeft className="h-4 w-4 shrink-0" />
+          Назад
+        </button>
+
+        <div className="flex flex-wrap items-center gap-x-5 gap-y-1">
+          <CompareSelectButton
+            packageName={primary.data.package_name}
+            stores={compareStores}
+          />
+          <button
+            type="button"
+            onClick={handleExportJson}
+            className="inline-flex min-h-11 items-center gap-1 rounded-sm text-sm cursor-pointer hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background lg:min-h-0"
+          >
+            <CodeIcon className="h-4 w-4 shrink-0" />
+            Экспорт JSON
+          </button>
+        </div>
       </div>
 
       <AppHeader
@@ -190,7 +209,6 @@ export function AppPageClient({ packageName }: Props) {
         iconUrl={primary.data.icon_url}
         availableStores={availableStores}
         notFoundStores={notFoundStores.map((s) => STORE_LABELS[s])}
-        onExportJson={handleExportJson}
       />
 
       <div className="mt-8">

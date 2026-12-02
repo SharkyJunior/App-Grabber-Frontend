@@ -4,7 +4,7 @@ import { persist, createJSONStorage } from "zustand/middleware";
 import type { AppSearchResult } from "@/lib/api/apps";
 import { authFetch } from "@/lib/api/authFetch";
 
-export const STORES = ["Google Play", "RuStore"] as const;
+export const STORES = ["google_play", "rustore", "apkpure"] as const;
 export type StoreName = (typeof STORES)[number];
 
 interface SearchState {
@@ -25,14 +25,14 @@ interface SearchState {
   clearHistory: () => void;
   reset: () => void;
 
-  runSearch: (q: string) => Promise<void>;
+  runSearch: (q: string, stores: StoreName[]) => Promise<void>;
   clearResults: () => void;
 }
 
 const initialState = {
   query: "",
   queryHistory: [] as string[],
-  selectedStores: ["Google Play"] as StoreName[],
+  selectedStores: ["google_play"] as StoreName[],
   searchResult: null as AppSearchResult | null,
   isSearching: false,
   searchError: null as string | null,
@@ -68,7 +68,7 @@ export const useSearchStore = create<SearchState>()(
       clearResults: () =>
         set({ searchResult: null, searchError: null, isSearching: false }),
 
-      runSearch: async (q) => {
+      runSearch: async (q, stores) => {
         const trimmed = q.trim();
         if (!trimmed) return;
 
@@ -76,7 +76,10 @@ export const useSearchStore = create<SearchState>()(
         set({ isSearching: true, searchError: null, searchResult: null });
 
         try {
-          const params = new URLSearchParams({ q: trimmed });
+          const params = new URLSearchParams({
+            q: trimmed,
+            stores: stores.join(","),
+          });
           // Add `stores` here when the backend supports filtering:
           // params.set("stores", get().selectedStores.join(","));
 

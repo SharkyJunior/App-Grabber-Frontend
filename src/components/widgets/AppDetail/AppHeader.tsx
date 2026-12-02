@@ -2,11 +2,9 @@
 
 import React from "react";
 import { cn } from "@/lib/utils";
-import { Button } from "@/components/ui/Button";
 import Image from "next/image";
 import { FavoriteButton } from "./FavoriteButton";
 import { Tooltip } from "@/components/ui/Tooltip";
-import { CodeIcon } from "@/components/icons";
 
 const copyPopupStyles = `
   @keyframes copyPopupAppear {
@@ -73,9 +71,6 @@ type AppHeaderProps = {
   availableStores?: string[];
   notFoundStores?: string[];
   onSave?: () => void;
-  onExportJson?: () => void;
-  onCompare?: () => void;
-  compareLabel?: string;
   className?: string;
 };
 
@@ -87,7 +82,6 @@ export function AppHeader({
   iconUrl = null,
   availableStores = [],
   notFoundStores = [],
-  onExportJson,
   className,
 }: AppHeaderProps) {
   useCopyAnimationStyles();
@@ -95,13 +89,13 @@ export function AppHeader({
   return (
     <section
       className={cn(
-        "flex items-center gap-6 rounded-2xl border border-border bg-card p-6",
+        "flex flex-col items-start gap-4 rounded-2xl border border-border bg-card p-4 sm:flex-row sm:items-center sm:gap-6 sm:p-6",
         className,
       )}
     >
       {iconUrl ? (
         <Image
-          className="rounded-2xl shadow-lg"
+          className="h-20 w-20 shrink-0 rounded-2xl shadow-lg sm:h-28 sm:w-28"
           src={iconUrl}
           height="112"
           width="112"
@@ -110,25 +104,27 @@ export function AppHeader({
       ) : (
         <div
           aria-hidden="true"
-          className="flex h-28 w-28 shrink-0 items-center justify-center rounded-2xl bg-accent-subtle text-5xl font-bold text-accent"
+          className="flex h-20 w-20 shrink-0 items-center justify-center rounded-2xl bg-accent-subtle text-4xl font-bold text-accent sm:h-28 sm:w-28 sm:text-5xl"
         >
           {letter}
         </div>
       )}
 
-      <div className="flex min-w-0 flex-1 flex-col gap-3">
-        <div>
-          <div className="flex gap-2">
-            <h1 className="text-3xl font-bold leading-tight text-foreground">
+      <div className="flex w-full min-w-0 flex-1 flex-col gap-3">
+        <div className="min-w-0">
+          <div className="flex flex-wrap items-center gap-2">
+            <h1 className="min-w-0 wrap-break-word text-2xl font-bold leading-tight text-foreground sm:text-3xl">
               {name}
             </h1>
             <FavoriteButton packageName={package_name} />
           </div>
-          <p className="text-lg text-muted-text">{developer}</p>
+          <p className="wrap-break-word text-base text-muted-text sm:text-lg">
+            {developer}
+          </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-3">
-          <span className="rounded-lg bg-surface-muted px-3 py-1 font-mono text-base text-foreground">
+        <div className="flex min-w-0 flex-wrap items-center gap-3">
+          <span className="max-w-full break-all rounded-lg bg-surface-muted px-3 py-1 font-mono text-sm text-foreground sm:text-base">
             {package_name}
           </span>
           <CopyButton value={package_name} />
@@ -136,9 +132,9 @@ export function AppHeader({
             return (
               <span
                 key={store}
-                className="inline-flex items-center gap-2 rounded-full border border-success px-3 py-1 text-sm font-medium text-success"
+                className="inline-flex max-w-full items-center gap-2 whitespace-nowrap rounded-full border border-success px-3 py-1 text-sm font-medium text-success"
               >
-                <span className="h-2 w-2 rounded-full bg-success" />
+                <span className="h-2 w-2 shrink-0 rounded-full bg-success" />
                 {store}
               </span>
             );
@@ -146,30 +142,14 @@ export function AppHeader({
           {notFoundStores.map((store) => {
             return (
               <Tooltip key={store} content="Не найдено в этом магазине">
-                <span className="inline-flex items-center gap-2 rounded-full border border-border-strong px-3 py-1 text-sm font-medium text-muted-text">
-                  <span className="h-2 w-2 rounded-full bg-muted-text" />
+                <span className="inline-flex max-w-full items-center gap-2 whitespace-nowrap rounded-full border border-border-strong px-3 py-1 text-sm font-medium text-muted-text">
+                  <span className="h-2 w-2 shrink-0 rounded-full bg-muted-text" />
                   {store}
                 </span>
               </Tooltip>
             );
           })}
         </div>
-      </div>
-
-      <div className="flex shrink-0 items-center gap-3">
-        <Button
-          onClick={onExportJson}
-          className="border border-strong bg-card px-4 py-2 text-base font-medium text-accent hover:bg-accent-subtle gap-2"
-        >
-          <CodeIcon />
-          Экспорт JSON
-        </Button>
-        {/*<Button
-          onClick={onCompare}
-          className="border-2 border-accent bg-card px-6 py-3 text-base font-bold text-accent hover:bg-accent-subtle"
-        >
-          {compareLabel}
-        </Button>*/}
       </div>
     </section>
   );
@@ -218,47 +198,35 @@ function CopyButton({
         type="button"
         aria-label="Скопировать"
         onClick={handleCopy}
-        className="rounded p-1 text-muted-text transition hover:bg-surface-hover hover:text-foreground"
+        className="inline-flex h-11 w-11 items-center justify-center rounded p-1 text-muted-text transition hover:bg-surface-hover hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background lg:h-8 lg:w-8"
       >
         <svg
           viewBox="0 0 20 20"
           fill="none"
           stroke="currentColor"
           strokeWidth="1.5"
-          className="h-5 w-5"
+          className={cn(
+            "h-5 w-5 transition-colors",
+            isCopied && "text-success",
+          )}
         >
-          <svg
-            viewBox="0 0 20 20"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.5"
-            className={`h-5 w-5 transition-colors ${
-              isCopied ? "text-green-600" : ""
-            }`}
-          >
-            <rect x="6" y="6" width="10" height="10" rx="1.5" />
-            <path d="M4 14V5a1 1 0 011-1h9" />
-          </svg>
+          <rect x="6" y="6" width="10" height="10" rx="1.5" />
+          <path d="M4 14V5a1 1 0 011-1h9" />
         </svg>
       </button>
 
       {isCopied && (
-        <div className="pointer-events-none fixed inset-x-0 top-8 z-50 flex justify-center px-4">
+        <div className="pointer-events-none fixed inset-x-0 top-[calc(2rem+env(safe-area-inset-top))] z-50 flex justify-center px-4">
           <div
             role="status"
             aria-live="polite"
-            className="flex items-center gap-2 whitespace-nowrap rounded-full bg-white px-4 py-2.5 shadow-lg ring-1 ring-black/5 copy-popup-enter"
+            className="flex max-w-full items-center gap-2 whitespace-nowrap rounded-full bg-card px-4 py-2.5 text-foreground shadow-lg ring-1 ring-border copy-popup-enter"
           >
             <span className="relative flex h-2.5 w-2.5 shrink-0 items-center justify-center copy-dot-pulse">
-              <span
-                className="absolute h-2.5 w-2.5 rounded-full bg-green-500"
-                style={{ animation: "copyDotPulse 1.2s ease-out infinite" }}
-              />
-              <span className="relative h-2.5 w-2.5 rounded-full bg-green-500" />
+              <span className="absolute h-2.5 w-2.5 rounded-full bg-success" />
+              <span className="relative h-2.5 w-2.5 rounded-full bg-success" />
             </span>
-            <span className="text-sm font-medium text-gray-800">
-              Скопировано в буфер обмена
-            </span>
+            <span className="text-sm font-medium">Скопировано в буфер обмена</span>
           </div>
         </div>
       )}

@@ -1,5 +1,13 @@
 import { API_BASE, readError } from "./client";
 
+export type StoreKind = "google_play" | "rustore" | "apkpure";
+
+export type StoreResult = {
+  store: StoreKind;
+  package_name: string;
+  status: string;
+};
+
 export type App = {
   package_name: string;
   store_url: string;
@@ -9,6 +17,7 @@ export type App = {
   category: string;
   rating: number;
   age_rating: string;
+  stores: StoreResult[];
 };
 
 export type AppSearchResult = {
@@ -39,12 +48,17 @@ export async function getApp(
 
 export async function search(
   query: string,
+  stores: string,
   headers: HeadersInit = {},
 ): Promise<AppSearchResult | null> {
-  const res = await fetch(
-    `${API_BASE}/api/search?q=${encodeURIComponent(query)}`,
-    { cache: "no-store", headers },
-  );
+  const params = new URLSearchParams({
+    q: query,
+    stores: stores,
+  });
+  const res = await fetch(`${API_BASE}/api/search?${params}`, {
+    cache: "no-store",
+    headers,
+  });
 
   if (res.status === 401) throw await readError(res);
   if (res.status === 502) return null;

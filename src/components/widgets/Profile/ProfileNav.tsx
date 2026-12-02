@@ -22,7 +22,7 @@ export function ProfileNav({ className }: ProfileNavProps) {
       aria-label="Разделы профиля"
       className={cn("w-full md:w-52 md:shrink-0", className)}
     >
-      <ul className="flex gap-1 overflow-x-auto rounded-xl bg-surface p-1 md:flex-col md:gap-1 md:rounded-none md:bg-transparent md:p-0">
+      <ul className="flex gap-1 overflow-x-auto rounded-xl bg-surface p-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:flex-col md:gap-1 md:rounded-none md:bg-transparent md:p-0">
         {PROFILE_SECTIONS.map((item) => {
           const isActive =
             item.href === "/profile"
@@ -37,6 +37,7 @@ export function ProfileNav({ className }: ProfileNavProps) {
                 aria-current={isActive ? "page" : undefined}
                 className={cn(
                   "block whitespace-nowrap rounded-lg px-4 py-2 text-center text-sm font-medium transition-colors md:text-left",
+                  "min-h-11 lg:min-h-0",
                   "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background",
                   isActive
                     ? "bg-card text-foreground shadow-sm md:bg-accent-subtle md:text-accent md:shadow-none"
