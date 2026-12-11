@@ -19,6 +19,11 @@ const nextConfig: NextConfig = {
     remotePatterns: [
       new URL("https://play-lh.googleusercontent.com/**"),
       new URL("https://static.rustore.ru/**"),
+      {
+        protocol: "https",
+        hostname: "image-eo.winudf.com",
+        pathname: "/v2/image1/**",
+      },
     ],
   },
   experimental: {

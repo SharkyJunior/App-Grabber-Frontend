@@ -78,8 +78,8 @@ export function AppPageClient({ packageName }: Props) {
         }
       });
 
-      // If there are network failures, show the error
-      if (failures.length > 0) {
+      // Show the cards that loaded even if another store failed.
+      if (failures.length > 0 && found.length === 0) {
         const reason = failures[0].reason;
         setResult({
           packageName,
