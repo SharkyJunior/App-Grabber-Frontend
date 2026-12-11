@@ -23,6 +23,7 @@ vi.mock("@/stores/useSearchStore", () => ({
     runSearch: runSearchMock,
     setQuery: setQueryMock,
     clearHistory: clearHistoryMock,
+    selectedStores: ["google_play", "rustore"],
   }),
 }));
 
@@ -139,7 +140,7 @@ describe("Home page", () => {
       await user.click(screen.getByText("react"));
 
       expect(setQueryMock).toHaveBeenCalledWith("react");
-      expect(runSearchMock).toHaveBeenCalledWith("react");
+      expect(runSearchMock).toHaveBeenCalledWith("react", ["google_play", "rustore"]);
       expect(pushMock).not.toHaveBeenCalled();
     });
 

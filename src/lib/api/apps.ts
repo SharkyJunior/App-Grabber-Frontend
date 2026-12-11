@@ -17,12 +17,11 @@ export type App = {
   category: string;
   rating: number;
   age_rating: string;
-  stores: StoreResult[];
 };
 
 export type AppSearchResult = {
   query: string;
-  results: App[];
+  results: (App & { stores: StoreResult[] })[];
 };
 
 export async function getApp(

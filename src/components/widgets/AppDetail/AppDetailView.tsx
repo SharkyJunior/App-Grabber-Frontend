@@ -3,8 +3,7 @@
 import { useState } from "react";
 import { StoreTabs } from "./StoreTabs";
 import { StoreDataTable } from "./StoreDataTable";
-import type { App } from "@/lib/api/apps";
-import { StoreKind } from "./types";
+import type { App, StoreKind } from "@/lib/api/apps";
 
 export type StoreEntry = {
   kind: StoreKind;
