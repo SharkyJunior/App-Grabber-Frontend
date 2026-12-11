@@ -5,13 +5,6 @@ import Home from "./page";
 
 // --- Mocks ---
 
-const pushMock = vi.fn();
-vi.mock("next/navigation", () => ({
-  useRouter: () => ({
-    push: pushMock,
-  }),
-}));
-
 const setQueryMock = vi.fn();
 const runSearchMock = vi.fn();
 const clearHistoryMock = vi.fn();
@@ -74,18 +67,12 @@ vi.mock("@/components/ui/PromptSelect", () => ({
   ),
 }));
 
-const isValidPackageNameMock = vi.fn();
-vi.mock("@/lib/utils", () => ({
-  isValidPackageName: (v: string) => isValidPackageNameMock(v),
-}));
-
 // --- Tests ---
 
 describe("Home page", () => {
   beforeEach(() => {
     vi.clearAllMocks();
     mockQueryHistory = [];
-    isValidPackageNameMock.mockReturnValue(false);
   });
 
   describe("rendering", () => {
@@ -132,28 +119,14 @@ describe("Home page", () => {
       expect(screen.getByText("com.example.app")).toBeInTheDocument();
     });
 
-    it("calls setQuery and runSearch for a non-package-name prompt", async () => {
-      isValidPackageNameMock.mockReturnValue(false);
+    it.each(["react", "com.example.app"])("searches a history prompt %s in the selected stores", async (query) => {
       const user = userEvent.setup();
 
       render(<Home />);
-      await user.click(screen.getByText("react"));
+      await user.click(screen.getByText(query));
 
-      expect(setQueryMock).toHaveBeenCalledWith("react");
-      expect(runSearchMock).toHaveBeenCalledWith("react", ["google_play", "rustore"]);
-      expect(pushMock).not.toHaveBeenCalled();
-    });
-
-    it("calls setQuery and navigates for a valid package name", async () => {
-      isValidPackageNameMock.mockReturnValue(true);
-      const user = userEvent.setup();
-
-      render(<Home />);
-      await user.click(screen.getByText("com.example.app"));
-
-      expect(setQueryMock).toHaveBeenCalledWith("com.example.app");
-      expect(pushMock).toHaveBeenCalledWith("/apps/com.example.app");
-      expect(runSearchMock).not.toHaveBeenCalled();
+      expect(setQueryMock).toHaveBeenCalledWith(query);
+      expect(runSearchMock).toHaveBeenCalledWith(query, ["google_play", "rustore"]);
     });
 
     it("calls clearHistory when the clear button is clicked", async () => {
