@@ -1,7 +1,7 @@
 import { API_BASE, readError } from "./client";
 import { normalizeSearchStores } from "@/lib/search-stores";
 
-export type StoreKind = "google_play" | "rustore" | "apkpure";
+export type StoreKind = "google_play" | "rustore" | "apkpure" | "appgallery";
 
 export type StoreResult = {
   store: StoreKind;

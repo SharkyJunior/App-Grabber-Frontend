@@ -114,18 +114,14 @@ describe("compare-utils", () => {
     expect(getStatusMessage("not_found")).toBe(
       "Приложение не найдено в магазине",
     );
-    expect(getStatusMessage("unavailable")).toBe(
-      "Магазин временно недоступен",
-    );
+    expect(getStatusMessage("unavailable")).toBe("Магазин временно недоступен");
   });
 
   it("reports different stores as a difference", () => {
     const first = makeItem({ store: "google_play" });
     const second = makeItem({ store: "rustore" });
 
-    expect(getDifferentFields([first, second])).toEqual(
-      new Set(["store"]),
-    );
+    expect(getDifferentFields([first, second])).toEqual(new Set(["store"]));
   });
 
   it("does not highlight anything with a single comparable column", () => {

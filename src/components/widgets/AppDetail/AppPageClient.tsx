@@ -44,7 +44,12 @@ export function AppPageClient({ packageName }: Props) {
     let cancelled = false;
     const controller = new AbortController();
 
-    const stores: readonly StoreKind[] = ["google_play", "rustore", "apkpure"];
+    const stores: readonly StoreKind[] = [
+      "google_play",
+      "rustore",
+      "apkpure",
+      "appgallery",
+    ];
 
     async function load() {
       const results = await Promise.allSettled(
