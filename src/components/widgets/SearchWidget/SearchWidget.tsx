@@ -38,6 +38,20 @@ export default function SearchWidget({
 
     setError(null);
 
+    if (q.includes("appgallery.huawei.com")) {
+      const res = await fetch(`/api/apps/${encodeURIComponent(q)}`);
+      if (res.status === 404) {
+        setError(`Приложение ${q} не найдено`);
+        return;
+      }
+      if (!res.ok) {
+        setError("Не удалось загрузить приложение");
+        return;
+      }
+      startTransition(() => router.push(`/apps/${encodeURIComponent(q)}`));
+      return;
+    }
+
     if (!isLink(q)) appendToHistory(q);
 
     if (isPackage) {

@@ -82,11 +82,13 @@ export function ResultCard({
               {app.rating.toString().replace(".", ",")}
             </span>
 
-            <div className="flex flex-wrap items-center gap-2 pt-1">
-              {app.stores.map((store) => (
-                <StorePill key={store.store} storeResult={store} />
-              ))}
-            </div>
+            {variant === "search" && (
+              <div className="flex flex-wrap items-center gap-2 pt-1">
+                {app.stores.map((store) => (
+                  <StorePill key={store.store} storeResult={store} />
+                ))}
+              </div>
+            )}
           </div>
         </div>
 
