@@ -3,9 +3,8 @@ import { create } from "zustand";
 import { persist, createJSONStorage } from "zustand/middleware";
 import type { AppSearchResult } from "@/lib/api/apps";
 import { authFetch } from "@/lib/api/authFetch";
-
-export const STORES = ["google_play", "rustore", "apkpure"] as const;
-export type StoreName = (typeof STORES)[number];
+import { readError } from "@/lib/api/client";
+import { normalizeSearchStores, type StoreName } from "@/lib/search-stores";
 
 interface SearchState {
   // persisted
@@ -50,9 +49,11 @@ export const useSearchStore = create<SearchState>()(
 
       toggleStore: (store) =>
         set((state) => ({
-          selectedStores: state.selectedStores.includes(store)
-            ? state.selectedStores.filter((s) => s !== store)
-            : [...state.selectedStores, store],
+          selectedStores: normalizeSearchStores(
+            state.selectedStores.includes(store)
+              ? state.selectedStores.filter((s) => s !== store)
+              : [...state.selectedStores, store],
+          ),
         })),
 
       appendToHistory: (q) =>
@@ -78,20 +79,16 @@ export const useSearchStore = create<SearchState>()(
         try {
           const params = new URLSearchParams({
             q: trimmed,
-            stores: stores.join(","),
+            stores: normalizeSearchStores(stores).join(","),
           });
-          // Add `stores` here when the backend supports filtering:
-          // params.set("stores", get().selectedStores.join(","));
 
           const res = await authFetch(`/api/search?${params}`);
 
           if (gen !== searchGeneration) return;
 
           if (!res.ok) {
-            set({
-              isSearching: false,
-              searchError: "Поиск не удался. Попробуйте повторить позднее.",
-            });
+            const { message } = await readError(res);
+            if (gen === searchGeneration) set({ isSearching: false, searchError: message });
             return;
           }
 
@@ -116,6 +113,14 @@ export const useSearchStore = create<SearchState>()(
     {
       name: "search-storage",
       storage: createJSONStorage(() => localStorage),
+      merge: (stored, current) => {
+        const saved = stored as Partial<SearchState> | undefined;
+        return {
+          ...current,
+          ...saved,
+          selectedStores: normalizeSearchStores(saved?.selectedStores),
+        };
+      },
       partialize: (s) => ({
         query: s.query,
         queryHistory: s.queryHistory,

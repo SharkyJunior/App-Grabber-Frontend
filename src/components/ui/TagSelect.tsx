@@ -2,11 +2,11 @@
 "use client";
 
 import { cn } from "@/lib/utils";
-import { StoreName } from "@/stores/useSearchStore";
+import type { StoreName } from "@/lib/search-stores";
 import { STORE_LABELS } from "../widgets/AppDetail/types";
 
 export type TagSelectProps = {
-  options: StoreName[];
+  options: readonly StoreName[];
   selected: string[];
   onChange: (selected: StoreName) => void;
   className?: string;

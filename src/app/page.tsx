@@ -4,14 +4,11 @@ import { PromptSelect } from "@/components/ui/PromptSelect";
 import { HowItWorks } from "@/components/widgets/HowItWorks";
 import { ResultsWidget } from "@/components/widgets/ResultsWidget";
 import SearchWidget from "@/components/widgets/SearchWidget/SearchWidget";
-import { isValidPackageName } from "@/lib/utils";
 import { useSearchStore } from "@/stores/useSearchStore";
-import { useRouter } from "next/navigation";
 
 export default function Home() {
   const { queryHistory, runSearch, setQuery, clearHistory, selectedStores } =
     useSearchStore();
-  const router = useRouter();
 
   return (
     <main className="mx-auto flex w-full max-w-7xl flex-1 flex-col items-start justify-start gap-4 px-4 py-8 sm:px-8 sm:py-16 lg:px-16">
@@ -30,11 +27,7 @@ export default function Home() {
           prompts={queryHistory}
           onSelect={(p) => {
             setQuery(p);
-            if (isValidPackageName(p)) {
-              router.push(`/apps/${p}`);
-            } else {
-              runSearch(p, selectedStores);
-            }
+            runSearch(p, selectedStores);
           }}
           onClearHistory={clearHistory}
         />

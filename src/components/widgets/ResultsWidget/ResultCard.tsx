@@ -7,7 +7,7 @@ import Link from "next/link";
 import { STORE_LABELS } from "../AppDetail/types";
 
 type ResultCardProps = {
-  app: App;
+  app: App & { stores?: StoreResult[] };
   className?: string;
   variant?: "search" | "favorite";
   onRemoveFromFavs?: (packageName: string) => void;
@@ -82,13 +82,11 @@ export function ResultCard({
               {app.rating.toString().replace(".", ",")}
             </span>
 
-            {variant === "search" && (
-              <div className="flex flex-wrap items-center gap-2 pt-1">
-                {app.stores.map((store) => (
-                  <StorePill key={store.store} storeResult={store} />
-                ))}
-              </div>
-            )}
+            <div className="flex flex-wrap items-center gap-2 pt-1">
+              {app.stores?.map((store) => (
+                <StorePill key={store.store} storeResult={store} />
+              ))}
+            </div>
           </div>
         </div>
 
