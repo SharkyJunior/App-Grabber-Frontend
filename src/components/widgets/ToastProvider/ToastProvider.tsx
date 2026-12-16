@@ -11,6 +11,8 @@ import {
 import { cn } from "@/lib/utils";
 import { registerToast } from "./toast-manager";
 
+const TOAST_DELAY = 100000;
+
 export type ToastVariant = "info" | "success" | "error" | "warning";
 
 export type Toast = {
@@ -36,7 +38,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
 
       setTimeout(() => {
         setToasts((prev) => prev.filter((t) => t.id !== id));
-      }, 4000);
+      }, TOAST_DELAY);
     },
     [],
   );
