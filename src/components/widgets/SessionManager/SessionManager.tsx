@@ -30,13 +30,13 @@ export function SessionManager() {
   if (!sessionExpired) return null;
 
   return (
-    <div className="fixed inset-0 z-20 flex items-center justify-center bg-overlay px-4">
+    <div className="fixed inset-0 z-20 flex items-center justify-center bg-overlay px-4 py-6">
       <div
         role="alertdialog"
         aria-modal="true"
         aria-labelledby="session-expired-title"
         aria-describedby="session-expired-text"
-        className="flex flex-col gap-4 w-full max-w-sm bg-card border border-border rounded-2xl p-6"
+        className="flex max-h-[calc(100dvh-3rem)] w-full max-w-sm flex-col gap-4 overflow-y-auto rounded-2xl border border-border bg-card p-4 sm:p-6"
       >
         <h2
           id="session-expired-title"
@@ -47,8 +47,12 @@ export function SessionManager() {
         <p id="session-expired-text" className="text-muted-text">
           Войдите снова, чтобы продолжить.
         </p>
-        <div className="flex justify-end gap-2">
-          <Button variant="secondary" onClick={dismiss}>
+        <div className="flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
+          <Button
+            variant="secondary"
+            onClick={dismiss}
+            className="w-full sm:w-auto"
+          >
             Закрыть
           </Button>
           <Button
@@ -57,6 +61,7 @@ export function SessionManager() {
               dismiss();
               router.push(`/login?next=${encodeURIComponent(pathname)}`);
             }}
+            className="w-full sm:w-auto"
           >
             Войти снова
           </Button>

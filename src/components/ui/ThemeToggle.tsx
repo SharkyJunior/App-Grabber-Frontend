@@ -1,8 +1,17 @@
 "use client";
 
-import { ComponentType, useEffect, useSyncExternalStore } from "react";
+import {
+  ComponentType,
+  useEffect,
+  useId,
+  useSyncExternalStore,
+} from "react";
 import { cn } from "@/lib/utils";
-import { AutoThemeIcon, DarkThemeIcon, LightThemeIcon } from "../icons";
+import {
+  AutoThemeIcon,
+  DarkThemeIcon,
+  LightThemeIcon,
+} from "../icons";
 
 type Theme = "light" | "dark" | "system";
 const STORAGE_KEY = "theme";
@@ -44,17 +53,18 @@ function getSystemDark() {
   return window.matchMedia("(prefers-color-scheme: dark)").matches;
 }
 
-export function ThemeToggle() {
+type ThemeToggleProps = {
+  className?: string;
+};
+
+export function ThemeToggle({ className }: ThemeToggleProps) {
+  const labelId = useId();
   const theme = useSyncExternalStore(
     subscribe,
     getTheme,
     () => "system" as Theme,
   );
-  const systemDark = useSyncExternalStore(
-    subscribe,
-    getSystemDark,
-    () => false,
-  );
+  const systemDark = useSyncExternalStore(subscribe, getSystemDark, () => false);
 
   useEffect(() => {
     const isDark = theme === "dark" || (theme === "system" && systemDark);
@@ -67,30 +77,36 @@ export function ThemeToggle() {
   };
 
   return (
-    <div
-      role="radiogroup"
-      aria-label="Тема оформления"
-      className="flex ml-auto items-center gap-1 rounded-xl border border-border bg-surface p-1"
-    >
-      {OPTIONS.map(({ value, Icon }) => (
-        <button
-          key={value}
-          type="button"
-          role="radio"
-          aria-checked={theme === value}
-          aria-label={LABELS[value]}
-          onClick={() => update(value)}
-          className={cn(
-            "rounded-lg px-2.5 py-1.5 text-sm font-medium transition-colors",
-            "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background",
-            theme === value
-              ? "bg-background text-foreground shadow-sm"
-              : "text-muted-text hover:text-foreground",
-          )}
-        >
-          <Icon className="size-4" />
-        </button>
-      ))}
+    <div className={cn("flex flex-col gap-2", className)}>
+      <span id={labelId} className="text-sm font-medium text-muted-text">
+        Тема оформления
+      </span>
+      <div
+        role="radiogroup"
+        aria-labelledby={labelId}
+        className="flex items-center gap-1 rounded-xl border border-border bg-surface p-1"
+      >
+        {OPTIONS.map(({ value, Icon }) => (
+          <button
+            key={value}
+            type="button"
+            role="radio"
+            aria-checked={theme === value}
+            aria-label={LABELS[value]}
+            title={LABELS[value]}
+            onClick={() => update(value)}
+            className={cn(
+              "inline-flex min-h-11 flex-1 items-center justify-center rounded-lg px-2.5 py-1.5 text-sm font-medium transition-colors",
+              "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background",
+              theme === value
+                ? "bg-background text-foreground shadow-sm"
+                : "text-muted-text hover:text-foreground",
+            )}
+          >
+            <Icon className="size-4" />
+          </button>
+        ))}
+      </div>
     </div>
   );
 }

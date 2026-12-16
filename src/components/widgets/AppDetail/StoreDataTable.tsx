@@ -1,10 +1,9 @@
 "use client";
 
-import { Fragment, useState, type ReactNode } from "react";
-import { cn } from "@/lib/utils";
-import type { App } from "@/lib/api/apps";
+import { Fragment, useState, type CSSProperties, type ReactNode } from "react";
+import { cn, useWindowWidth } from "@/lib/utils";
+import type { App, StoreKind } from "@/lib/api/apps";
 import { StoreTabs } from "./StoreTabs";
-import { StoreKind } from "./types";
 
 const MAX_RATING = 5;
 
@@ -85,11 +84,12 @@ export function StoreDataTable({
   onRemove: (index: number) => void;
   className?: string;
 }) {
+  const width = useWindowWidth();
   const [highlightDiffs, setHighlightDiffs] = useState<boolean>(false);
   if (columns.length === 0) return null;
 
   const isSingle = columns.length === 1;
-  const showAdd = allStores.length > 1;
+  const showAdd = allStores.length > 1 && width >= 768;
   const tabs = allStores.map((s) => ({ value: s.kind, label: s.label }));
 
   const isDiscrepant = (field: Field) => {
@@ -101,22 +101,23 @@ export function StoreDataTable({
   return (
     <section
       className={cn(
-        "group relative rounded-2xl border border-border bg-card p-8",
+        "group relative rounded-2xl border border-border bg-card p-4 sm:p-6 lg:p-8",
         className,
       )}
     >
-      <div className="mb-6 flex flex-wrap items-center justify-between gap-4 pb-4">
-        <h2 className="text-2xl font-bold text-foreground">
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-4 pb-4 sm:mb-6">
+        <h2 className="text-xl font-bold text-foreground sm:text-2xl">
           {isSingle ? `Данные из ${columns[0].label}` : "Сравнение магазинов"}
         </h2>
 
-        <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center gap-2 sm:gap-3">
           {!isSingle && (
             <button
               type="button"
               onClick={() => setHighlightDiffs(!highlightDiffs)}
               className={cn(
-                "inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-semibold transition-colors",
+                "inline-flex min-h-11 items-center gap-2 whitespace-nowrap rounded-full border px-4 py-2 text-sm font-semibold transition-colors lg:min-h-0",
+                "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background",
                 highlightDiffs
                   ? "border-error-border bg-error-subtle text-error"
                   : "border-border text-muted-text hover:cursor-pointer hover:border-accent hover:text-foreground",
@@ -146,7 +147,8 @@ export function StoreDataTable({
               onClick={onAdd}
               disabled={!canAdd}
               className={cn(
-                "inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-semibold transition-colors",
+                "inline-flex min-h-11 items-center gap-2 whitespace-nowrap rounded-full border px-4 py-2 text-sm font-semibold transition-colors lg:min-h-0",
+                "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background",
                 canAdd
                   ? "border-border text-foreground hover:cursor-pointer hover:border-accent hover:text-accent"
                   : "cursor-not-allowed border-border-subtle text-muted-text opacity-50",
@@ -160,95 +162,80 @@ export function StoreDataTable({
       </div>
 
       <div className="relative">
-        <dl
-          className="grid"
-          style={{
-            gridTemplateColumns: `minmax(8rem, max-content) repeat(${columns.length}, minmax(0, 1fr))`,
-          }}
-        >
-          {/* header row (tabs per column) — only in comparison mode */}
-          {!isSingle && (
-            <>
-              <div
-                aria-hidden="true"
-                className="border-b border-border-subtle pb-2"
-              />
-              {columns.map((column, index) => (
+        <div className="overflow-x-auto scrollbar-thin">
+          <dl
+            className="grid min-w-(--table-min-width) lg:min-w-0"
+            style={
+              {
+                gridTemplateColumns: `minmax(8rem, max-content) repeat(${columns.length}, minmax(0, 1fr))`,
+                "--table-min-width": `${7 + columns.length * 13}rem`,
+              } as CSSProperties
+            }
+          >
+            {/* header row (tabs per column) — only in comparison mode */}
+            {!isSingle && (
+              <>
                 <div
-                  key={column.kind}
-                  className="relative min-w-0 border-b border-border-subtle"
-                >
-                  <StoreTabs
-                    stores={tabs}
-                    active={column.kind}
-                    onChange={(kind) => onChange(index, kind)}
-                    size="compact"
-                    className="border-b-0"
-                  />
-                  <button
-                    type="button"
-                    onClick={() => onRemove(index)}
-                    aria-label={`Убрать колонку ${column.label}`}
-                    className="absolute right-3 -top-1 flex h-6 w-6 items-center justify-center rounded-full text-muted-text transition-colors hover:cursor-pointer hover:bg-surface hover:text-foreground"
-                  >
-                    ×
-                  </button>
-                </div>
-              ))}
-            </>
-          )}
-
-          {/* data rows */}
-          {FIELDS.map((field) => {
-            const showRed = isDiscrepant(field);
-
-            return (
-              <Fragment key={field.key}>
-                <dt
-                  className={cn(
-                    "relative py-4 pr-8 text-base text-muted-text rounded-tl-2xl rounded-bl-2xl",
-                    showRed && "bg-error-subtle text-error",
-                  )}
-                >
-                  <p className="px-4">{field.label}</p>
-                </dt>
+                  aria-hidden="true"
+                  className="sticky left-0 z-10 border-b border-border-subtle border-r border-r-border-subtle bg-card pb-2 lg:border-r-0"
+                />
                 {columns.map((column, index) => (
-                  <dd
+                  <div
                     key={column.kind}
+                    className="relative min-w-0 border-b border-border-subtle"
+                  >
+                    <StoreTabs
+                      stores={tabs}
+                      active={column.kind}
+                      onChange={(kind) => onChange(index, kind)}
+                      size="compact"
+                      className="border-b-0"
+                    />
+                    <button
+                      type="button"
+                      onClick={() => onRemove(index)}
+                      aria-label={`Убрать колонку ${column.label}`}
+                      className="absolute -top-1 right-1 flex h-11 w-11 items-center justify-center rounded-full text-muted-text transition-colors hover:cursor-pointer hover:bg-surface hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent lg:-top-1 lg:right-3 lg:h-6 lg:w-6"
+                    >
+                      ×
+                    </button>
+                  </div>
+                ))}
+              </>
+            )}
+
+            {/* data rows */}
+            {FIELDS.map((field) => {
+              const showRed = isDiscrepant(field);
+
+              return (
+                <Fragment key={field.key}>
+                  <dt
                     className={cn(
-                      "relative min-w-0 wrap-break-word py-4",
-                      index === columns.length - 1 &&
-                        "rounded-tr-2xl rounded-br-2xl",
+                      "sticky left-0 z-5 rounded-tl-2xl rounded-bl-2xl bg-card py-3 pr-4 text-base text-muted-text sm:py-4 sm:pr-8",
                       showRed && "bg-error-subtle text-error",
                     )}
                   >
-                    {field.render(column.app)}
-                  </dd>
-                ))}
-              </Fragment>
-            );
-          })}
-        </dl>
-
-        {/* hover-to-add strip on the right edge */}
-        {/*{showAdd && canAdd && (
-          <div className="pointer-events-none absolute inset-y-0 -right-6 flex w-10 items-center justify-center">
-            <button
-              type="button"
-              onClick={onAdd}
-              aria-label="Добавить колонку"
-              className={cn(
-                "pointer-events-auto flex h-24 w-8 items-center justify-center rounded-full border border-dashed border-border text-lg text-muted-text",
-                "invisible opacity-0 transition-opacity duration-200",
-                "group-hover:visible group-hover:opacity-100",
-                "hover:border-accent hover:text-accent hover:cursor-pointer",
-                "focus-visible:visible focus-visible:opacity-100",
-              )}
-            >
-              +
-            </button>
-          </div>
-        )}*/}
+                    <p className="px-4">{field.label}</p>
+                  </dt>
+                  {columns.map((column, index) => (
+                    <dd
+                      key={column.kind}
+                      className={cn(
+                        "relative min-w-0 wrap-break-word py-3 pr-3 sm:py-4 sm:pr-0",
+                        index === columns.length - 1 &&
+                          "rounded-tr-2xl rounded-br-2xl",
+                        showRed && "bg-error-subtle text-error",
+                      )}
+                    >
+                      {field.render(column.app)}
+                    </dd>
+                  ))}
+                </Fragment>
+              );
+            })}
+          </dl>
+        </div>
       </div>
     </section>
   );

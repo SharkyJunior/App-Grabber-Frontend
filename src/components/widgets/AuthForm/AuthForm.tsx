@@ -80,7 +80,7 @@ export function AuthForm({ mode }: AuthFormProps) {
   return (
     <form
       onSubmit={handleSubmit}
-      className="flex flex-col gap-4 w-full bg-card border border-border rounded-2xl p-6"
+      className="flex w-full flex-col gap-4 rounded-2xl border border-border bg-card p-4 sm:p-6"
     >
       <h1 className="text-foreground text-2xl font-semibold">
         {isRegister ? "Регистрация" : "Вход"}
@@ -91,7 +91,10 @@ export function AuthForm({ mode }: AuthFormProps) {
         <Input
           type="email"
           name="email"
+          inputMode="email"
           autoComplete="email"
+          autoCapitalize="none"
+          spellCheck={false}
           maxLength={MAX_EMAIL}
           required
           value={email}
@@ -120,6 +123,9 @@ export function AuthForm({ mode }: AuthFormProps) {
           type="password"
           name="password"
           autoComplete={isRegister ? "new-password" : "current-password"}
+          autoCapitalize="none"
+          spellCheck={false}
+          enterKeyHint="go"
           maxLength={MAX_PASSWORD}
           minLength={isRegister ? MIN_PASSWORD : undefined}
           required
@@ -138,7 +144,7 @@ export function AuthForm({ mode }: AuthFormProps) {
       <Button
         type="submit"
         disabled={isSubmitting}
-        className="disabled:opacity-60"
+        className="w-full disabled:opacity-60"
       >
         {isSubmitting
           ? "Подождите…"

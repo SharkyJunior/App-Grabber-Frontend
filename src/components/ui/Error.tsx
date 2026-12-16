@@ -6,7 +6,7 @@ export function Error({ text }: ErrorProps) {
   return (
     <div className="flex gap-3 px-2">
       <ErrorIcon className="h-3.5 w-3.5 shrink-0 text-error" />
-      <p className="text-error">{text}</p>
+      <p className="min-w-0 break-words text-error">{text}</p>
     </div>
   );
 }

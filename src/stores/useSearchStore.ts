@@ -3,9 +3,8 @@ import { create } from "zustand";
 import { persist, createJSONStorage } from "zustand/middleware";
 import type { AppSearchResult } from "@/lib/api/apps";
 import { authFetch } from "@/lib/api/authFetch";
-
-export const STORES = ["Google Play", "RuStore"] as const;
-export type StoreName = (typeof STORES)[number];
+import { readError } from "@/lib/api/client";
+import { normalizeSearchStores, type StoreName } from "@/lib/search-stores";
 
 interface SearchState {
   // persisted
@@ -25,14 +24,14 @@ interface SearchState {
   clearHistory: () => void;
   reset: () => void;
 
-  runSearch: (q: string) => Promise<void>;
+  runSearch: (q: string, stores: StoreName[]) => Promise<void>;
   clearResults: () => void;
 }
 
 const initialState = {
   query: "",
   queryHistory: [] as string[],
-  selectedStores: ["Google Play"] as StoreName[],
+  selectedStores: ["google_play"] as StoreName[],
   searchResult: null as AppSearchResult | null,
   isSearching: false,
   searchError: null as string | null,
@@ -50,9 +49,11 @@ export const useSearchStore = create<SearchState>()(
 
       toggleStore: (store) =>
         set((state) => ({
-          selectedStores: state.selectedStores.includes(store)
-            ? state.selectedStores.filter((s) => s !== store)
-            : [...state.selectedStores, store],
+          selectedStores: normalizeSearchStores(
+            state.selectedStores.includes(store)
+              ? state.selectedStores.filter((s) => s !== store)
+              : [...state.selectedStores, store],
+          ),
         })),
 
       appendToHistory: (q) =>
@@ -68,7 +69,7 @@ export const useSearchStore = create<SearchState>()(
       clearResults: () =>
         set({ searchResult: null, searchError: null, isSearching: false }),
 
-      runSearch: async (q) => {
+      runSearch: async (q, stores) => {
         const trimmed = q.trim();
         if (!trimmed) return;
 
@@ -76,19 +77,18 @@ export const useSearchStore = create<SearchState>()(
         set({ isSearching: true, searchError: null, searchResult: null });
 
         try {
-          const params = new URLSearchParams({ q: trimmed });
-          // Add `stores` here when the backend supports filtering:
-          // params.set("stores", get().selectedStores.join(","));
+          const params = new URLSearchParams({
+            q: trimmed,
+            stores: normalizeSearchStores(stores).join(","),
+          });
 
           const res = await authFetch(`/api/search?${params}`);
 
           if (gen !== searchGeneration) return;
 
           if (!res.ok) {
-            set({
-              isSearching: false,
-              searchError: "Поиск не удался. Попробуйте повторить позднее.",
-            });
+            const { message } = await readError(res);
+            if (gen === searchGeneration) set({ isSearching: false, searchError: message });
             return;
           }
 
@@ -113,6 +113,14 @@ export const useSearchStore = create<SearchState>()(
     {
       name: "search-storage",
       storage: createJSONStorage(() => localStorage),
+      merge: (stored, current) => {
+        const saved = stored as Partial<SearchState> | undefined;
+        return {
+          ...current,
+          ...saved,
+          selectedStores: normalizeSearchStores(saved?.selectedStores),
+        };
+      },
       partialize: (s) => ({
         query: s.query,
         queryHistory: s.queryHistory,

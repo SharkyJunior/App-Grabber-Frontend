@@ -49,13 +49,25 @@ export default function FavoritesPage() {
     }
   };
 
-  if (error) return <ErrorView text={error} />;
-  if (!items) return <Spinner />;
+  if (error)
+    return (
+      <div className="py-8">
+        <ErrorView text={error} />
+      </div>
+    );
+  if (!items)
+    return (
+      <div className="flex justify-center py-12">
+        <Spinner />
+      </div>
+    );
 
   return (
-    <div className="flex w-full flex-col items-center justify-start gap-4 sm:items-start">
+    <div className="flex w-full flex-col items-stretch justify-start gap-4">
       <h2 className="text-2xl font-semibold">Избранное</h2>
-      {!items.length && <p className="text-muted-text">Пока пусто.</p>}
+      {!items.length && (
+        <p className="py-6 text-center text-muted-text sm:text-left">Пока пусто.</p>
+      )}
       {items.map((f) => (
         <ResultCard
           className="w-full"

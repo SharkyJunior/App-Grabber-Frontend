@@ -1,4 +1,13 @@
 import { API_BASE, readError } from "./client";
+import { normalizeSearchStores } from "@/lib/search-stores";
+
+export type StoreKind = "google_play" | "rustore" | "apkpure" | "appgallery";
+
+export type StoreResult = {
+  store: StoreKind;
+  package_name: string;
+  status: string;
+};
 
 export type App = {
   package_name: string;
@@ -13,7 +22,7 @@ export type App = {
 
 export type AppSearchResult = {
   query: string;
-  results: App[];
+  results: (App & { stores: StoreResult[] })[];
 };
 
 export async function getApp(
@@ -39,17 +48,18 @@ export async function getApp(
 
 export async function search(
   query: string,
+  stores: string,
   headers: HeadersInit = {},
-): Promise<AppSearchResult | null> {
-  const res = await fetch(
-    `${API_BASE}/api/search?q=${encodeURIComponent(query)}`,
-    { cache: "no-store", headers },
-  );
+): Promise<AppSearchResult> {
+  const params = new URLSearchParams({
+    q: query,
+    stores: normalizeSearchStores(stores.split(",").map((store) => store.trim())).join(","),
+  });
+  const res = await fetch(`${API_BASE}/api/search?${params}`, {
+    cache: "no-store",
+    headers,
+  });
 
-  if (res.status === 401) throw await readError(res);
-  if (res.status === 502) return null;
-  if (!res.ok) {
-    throw new Error(`Failed to search! query=${query}: ${res.status}`);
-  }
+  if (!res.ok) throw await readError(res);
   return res.json() as Promise<AppSearchResult>;
 }
