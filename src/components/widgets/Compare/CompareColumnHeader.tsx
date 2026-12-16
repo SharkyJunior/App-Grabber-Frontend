@@ -9,6 +9,7 @@ type Props = {
   hovered: boolean;
   onHover: () => void;
   onRemove: () => void;
+  readOnly?: boolean;
 };
 
 export function CompareColumnHeader({
@@ -17,6 +18,7 @@ export function CompareColumnHeader({
   hovered,
   onHover,
   onRemove,
+  readOnly = false,
 }: Props) {
   const app = item.app ?? null;
   const title = app?.name ?? item.package_name;
@@ -49,27 +51,29 @@ export function CompareColumnHeader({
           </span>
         )}
 
-        <button
-          type="button"
-          onClick={onRemove}
-          disabled={busy}
-          aria-label="Удалить из сравнения"
-          title="Удалить из сравнения"
-          aria-busy={busy}
-          className={cn(
-            "inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-muted-text transition-colors",
-            "hover:bg-surface hover:text-foreground",
-            "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-card",
-            "pointer-events-none opacity-0",
-            "group-focus-within:pointer-events-auto group-focus-within:opacity-100",
-            "focus-visible:pointer-events-auto focus-visible:opacity-100",
-            "[@media(hover:none)]:pointer-events-auto [@media(hover:none)]:opacity-100",
-            hovered && "pointer-events-auto opacity-100",
-            busy && "opacity-50",
-          )}
-        >
-          <CloseIcon className="h-5 w-5" />
-        </button>
+        {!readOnly && (
+          <button
+            type="button"
+            onClick={onRemove}
+            disabled={busy}
+            aria-label="Удалить из сравнения"
+            title="Удалить из сравнения"
+            aria-busy={busy}
+            className={cn(
+              "inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-muted-text transition-colors",
+              "hover:bg-surface hover:text-foreground",
+              "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-card",
+              "pointer-events-none opacity-0",
+              "group-focus-within:pointer-events-auto group-focus-within:opacity-100",
+              "focus-visible:pointer-events-auto focus-visible:opacity-100",
+              "[@media(hover:none)]:pointer-events-auto [@media(hover:none)]:opacity-100",
+              hovered && "pointer-events-auto opacity-100",
+              busy && "opacity-50",
+            )}
+          >
+            <CloseIcon className="h-5 w-5" />
+          </button>
+        )}
       </div>
 
       <div className="mt-3 min-w-0">

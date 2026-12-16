@@ -16,6 +16,7 @@ type Props = {
   showDifferences: boolean;
   busyKeys: Set<string>;
   onRemove: (item: CompareItem) => void;
+  readOnly?: boolean;
 };
 
 export function CompareTable({
@@ -23,6 +24,7 @@ export function CompareTable({
   showDifferences,
   busyKeys,
   onRemove,
+  readOnly = false,
 }: Props) {
   const [hoveredKey, setHoveredKey] = useState<string | null>(null);
 
@@ -56,6 +58,7 @@ export function CompareTable({
                     hovered={hoveredKey === key}
                     onHover={() => setHoveredKey(key)}
                     onRemove={() => onRemove(item)}
+                    readOnly={readOnly}
                   />
                 );
               })}

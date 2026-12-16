@@ -12,7 +12,10 @@ export function isValidPackageName(value: string): boolean {
   return PACKAGE_NAME_RE.test(value);
 }
 
-export function formatRussianRelative(dateString: string): string {
+export function formatRussianRelative(
+  dateString: string,
+  firstCapital: boolean = false,
+): string {
   const date = new Date(dateString);
   const now = new Date();
 
@@ -31,10 +34,12 @@ export function formatRussianRelative(dateString: string): string {
   });
 
   if (diffDays === 0) {
-    return `сегодня, ${timeStr}`;
+    if (!firstCapital) return `сегодня, ${timeStr}`;
+    return `Сегодня, ${timeStr}`;
   }
   if (diffDays === 1) {
-    return `вчера, ${timeStr}`;
+    if (!firstCapital) return `вчера, ${timeStr}`;
+    return `Вчера, ${timeStr}`;
   }
 
   return date.toLocaleString("ru-RU", {
@@ -72,13 +77,13 @@ export function pushCurrentHistory() {
 
 export function useWindowWidth() {
   const [width, setWidth] = useState(
-    typeof window !== 'undefined' ? window.innerWidth : 0
+    typeof window !== "undefined" ? window.innerWidth : 0,
   );
 
   useEffect(() => {
     const handleResize = () => setWidth(window.innerWidth);
-    window.addEventListener('resize', handleResize);
-    return () => window.removeEventListener('resize', handleResize);
+    window.addEventListener("resize", handleResize);
+    return () => window.removeEventListener("resize", handleResize);
   }, []);
 
   return width;
