@@ -6,6 +6,7 @@ import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { cn } from "@/lib/utils";
 import { useAuthStore } from "@/stores/useAuthStore";
 import { Button } from "@/components/ui/Button";
+import { ThemeToggle } from "@/components/ui/ThemeToggle";
 import { CloseIcon, LogoutIcon, MenuIcon } from "@/components/icons";
 
 export type DesktopMenuItem = {
@@ -115,6 +116,10 @@ export function DesktopMenu({ items }: DesktopMenuProps) {
               })}
             </ul>
           </nav>
+
+          <div className="mt-1 border-t border-border-subtle p-2 pt-3">
+            <ThemeToggle />
+          </div>
 
           {status === "authenticated" && user && (
             <div className="mt-1 border-t border-border-subtle pt-1">

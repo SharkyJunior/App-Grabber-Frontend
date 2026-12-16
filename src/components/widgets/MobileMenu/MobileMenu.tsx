@@ -6,6 +6,7 @@ import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { cn } from "@/lib/utils";
 import { useAuthStore } from "@/stores/useAuthStore";
 import { Button } from "@/components/ui/Button";
+import { ThemeToggle } from "@/components/ui/ThemeToggle";
 import { CloseIcon, LogoutIcon, MenuIcon } from "@/components/icons";
 
 export type MobileMenuItem = {
@@ -180,6 +181,10 @@ export function MobileMenu({ items }: MobileMenuProps) {
                 })}
               </ul>
             </nav>
+
+            <div className="border-t border-border-subtle pt-4">
+              <ThemeToggle />
+            </div>
 
             <div className="mt-auto flex flex-col gap-2 border-t border-border-subtle pt-4">
               {status === "authenticated" && user ? (
