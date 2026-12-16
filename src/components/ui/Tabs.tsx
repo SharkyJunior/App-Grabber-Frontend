@@ -9,6 +9,7 @@ export type TabItem = {
   href: string;
   label: string;
   badge?: ReactNode;
+  disabled?: boolean;
 };
 
 export type TabsProps = {
@@ -42,6 +43,7 @@ export function Tabs({ items, className }: TabsProps) {
               isActive
                 ? "text-foreground after:bg-accent"
                 : "text-muted-text hover:text-foreground after:bg-transparent",
+              item.disabled ? "pointer-events-none" : "",
             )}
           >
             {item.label}
@@ -52,3 +54,4 @@ export function Tabs({ items, className }: TabsProps) {
     </nav>
   );
 }
+

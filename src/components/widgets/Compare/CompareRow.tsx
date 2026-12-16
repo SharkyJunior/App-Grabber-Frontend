@@ -28,7 +28,7 @@ export function CompareRow({
         scope="row"
         onMouseEnter={() => onHoverColumn(null)}
         className={cn(
-          "sticky left-0 z-10 min-w-[128px] border-b border-r border-border bg-card p-3 text-left align-top text-sm font-normal text-muted-text sm:min-w-[150px]",
+          "sticky left-0 z-10 min-w-32 border-b border-r border-border bg-card p-3 text-left align-top text-sm font-normal text-muted-text sm:min-w-37.5",
           highlighted && "bg-error-subtle text-error",
         )}
       >
@@ -45,7 +45,7 @@ export function CompareRow({
             key={itemKey}
             onMouseEnter={() => onHoverColumn(itemKey)}
             className={cn(
-              "min-w-[200px] border-b border-r border-border bg-card p-3 align-top text-sm text-foreground sm:min-w-[220px]",
+              "min-w-50 border-b border-r border-border bg-card p-3 align-top text-sm text-foreground sm:min-w-55",
               highlighted && "bg-error-subtle",
               red && "text-error",
             )}

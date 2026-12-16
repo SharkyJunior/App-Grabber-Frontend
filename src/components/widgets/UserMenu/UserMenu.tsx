@@ -13,7 +13,6 @@ export function UserMenu() {
   const pathname = usePathname();
   const status = useAuthStore((s) => s.status);
   const user = useAuthStore((s) => s.user);
-  const logout = useAuthStore((s) => s.logout);
 
   // Пока не проверили сессию, держим место, чтобы шапка не прыгала.
   if (status === "idle") {
@@ -23,16 +22,14 @@ export function UserMenu() {
   if (status === "authenticated" && user) {
     return (
       <>
-        <div className="hidden items-center gap-4 md:flex">
+        <div className="hidden items-center md:flex">
           <Link
             href="/profile"
-            className="text-foreground font-medium hover:text-accent transition-colors"
+            className="inline-flex items-center gap-1.5 text-foreground font-medium hover:text-accent transition-colors"
           >
-            {user.nickname}
+            <UserIcon className="h-4 w-4 shrink-0" aria-hidden="true" />
+            <span>{user.nickname}</span>
           </Link>
-          <Button variant="secondary" onClick={logout}>
-            Выйти
-          </Button>
         </div>
         <Link
           href="/profile"

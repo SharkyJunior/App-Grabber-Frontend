@@ -7,10 +7,10 @@ import { Tabs } from "@/components/ui/Tabs";
 import { SessionManager } from "@/components/widgets/SessionManager/SessionManager";
 import { UserMenu } from "@/components/widgets/UserMenu/UserMenu";
 import { Suspense } from "react";
-import { ThemeToggle } from "@/components/ui/ThemeToggle";
 import { ToastProvider } from "@/components/widgets/ToastProvider/ToastProvider";
 import { ThemeInitScript } from "@/components/widgets/ThemeInitScript/ThemeInitScript";
 import { MobileMenu } from "@/components/widgets/MobileMenu/MobileMenu";
+import { DesktopMenu } from "@/components/widgets/DesktopMenu/DesktopMenu";
 import { CompareCountBadge } from "@/components/widgets/Compare/CompareCountBadge";
 import { CompareCountSync } from "@/components/widgets/Compare/CompareCountSync";
 import { CompareHeaderLink } from "@/components/widgets/Compare/CompareHeaderLink";
@@ -40,7 +40,7 @@ export const viewport: Viewport = {
 const NAV_ITEMS = [
   { href: "/", label: "Поиск" },
   { href: "/compare", label: "Сравнение", badge: <CompareCountBadge /> },
-  { href: "/statuses", label: "Состояния" },
+  { href: "/statuses", label: "Состояния", disabled: true },
 ];
 
 const themeScript = `(function(){try{
@@ -79,10 +79,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             <Suspense fallback={null}>
               <Tabs items={NAV_ITEMS} className="hidden lg:flex" />
             </Suspense>
-            <ThemeToggle />
-            <CompareHeaderLink className="lg:hidden" />
-            <UserMenu />
-            <MobileMenu items={NAV_ITEMS} />
+            <div className="ml-auto flex items-center gap-3 sm:gap-4">
+              <CompareHeaderLink className="lg:hidden" />
+              <UserMenu />
+              <MobileMenu items={NAV_ITEMS} />
+              <DesktopMenu items={NAV_ITEMS} />
+            </div>
           </div>
         </header>
         <ToastProvider>{children}</ToastProvider>
