@@ -42,7 +42,7 @@ export function CompareTable({
               <th
                 scope="col"
                 onMouseEnter={() => setHoveredKey(null)}
-                className="sticky left-0 z-20 min-w-[128px] border-b border-r border-border bg-card p-3 text-left align-bottom text-xs font-semibold uppercase tracking-wide text-muted-text sm:min-w-[150px]"
+                className="sticky left-0 z-20 min-w-32 border-b border-r border-border bg-card p-3 text-left align-bottom text-xs font-semibold uppercase tracking-wide text-muted-text sm:min-w-37.5"
               >
                 Поле
               </th>
