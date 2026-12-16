@@ -124,6 +124,25 @@ export function LoginIcon(props: React.SVGProps<SVGSVGElement>) {
   );
 }
 
+export function LogoutIcon(props: React.SVGProps<SVGSVGElement>) {
+  return (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      viewBox="0 0 24 24"
+      {...props}
+    >
+      <path d="M10 8l-4 4 4 4" />
+      <path d="M6 12h9" />
+      <path d="M12 4h6a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-6" />
+    </svg>
+  );
+}
+
 export function MenuIcon(props: React.SVGProps<SVGSVGElement>) {
   return (
     <svg

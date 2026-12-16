@@ -6,7 +6,7 @@ import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { cn } from "@/lib/utils";
 import { useAuthStore } from "@/stores/useAuthStore";
 import { Button } from "@/components/ui/Button";
-import { CloseIcon, MenuIcon } from "@/components/icons";
+import { CloseIcon, LogoutIcon, MenuIcon } from "@/components/icons";
 
 export type MobileMenuItem = {
   href: string;
@@ -99,7 +99,7 @@ export function MobileMenu({ items }: MobileMenuProps) {
   };
 
   return (
-    <div className="lg:hidden">
+    <div className="md:hidden">
       <button
         ref={triggerRef}
         type="button"
@@ -117,7 +117,7 @@ export function MobileMenu({ items }: MobileMenuProps) {
       </button>
 
       {open && (
-        <div className="fixed inset-0 z-40 lg:hidden">
+        <div className="fixed inset-0 z-40 md:hidden">
           <button
             type="button"
             tabIndex={-1}
@@ -189,13 +189,17 @@ export function MobileMenu({ items }: MobileMenuProps) {
                     onClick={() => setOpen(false)}
                     className={secondaryLinkClass}
                   >
-                    <span className="truncate">Профиль · {user.nickname}</span>
+                    <span className="truncate">Профиль ({user.nickname})</span>
                   </Link>
                   <Button
                     variant="secondary"
-                    className="w-full"
+                    className="w-full gap-2 border-error-border bg-error-subtle text-error hover:bg-error-border"
                     onClick={handleLogout}
                   >
+                    <LogoutIcon
+                      className="h-4 w-4 shrink-0"
+                      aria-hidden="true"
+                    />
                     Выйти
                   </Button>
                 </>

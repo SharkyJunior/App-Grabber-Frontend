@@ -11,6 +11,7 @@ import { ThemeToggle } from "@/components/ui/ThemeToggle";
 import { ToastProvider } from "@/components/widgets/ToastProvider/ToastProvider";
 import { ThemeInitScript } from "@/components/widgets/ThemeInitScript/ThemeInitScript";
 import { MobileMenu } from "@/components/widgets/MobileMenu/MobileMenu";
+import { DesktopMenu } from "@/components/widgets/DesktopMenu/DesktopMenu";
 import { CompareCountBadge } from "@/components/widgets/Compare/CompareCountBadge";
 import { CompareCountSync } from "@/components/widgets/Compare/CompareCountSync";
 import { CompareHeaderLink } from "@/components/widgets/Compare/CompareHeaderLink";
@@ -83,6 +84,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             <CompareHeaderLink className="lg:hidden" />
             <UserMenu />
             <MobileMenu items={NAV_ITEMS} />
+            <DesktopMenu items={NAV_ITEMS} />
           </div>
         </header>
         <ToastProvider>{children}</ToastProvider>
