@@ -48,7 +48,6 @@ export function AppPageClient({ packageName }: Props) {
       "google_play",
       "rustore",
       "apkpure",
-      "appgallery",
     ];
 
     async function load() {

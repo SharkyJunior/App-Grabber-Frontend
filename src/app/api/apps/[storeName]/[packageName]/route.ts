@@ -1,6 +1,5 @@
 import { NextResponse } from "next/server";
 import { getApp } from "@/lib/api/apps";
-import { ApiError } from "@/lib/api/client";
 import { errorResponse, upstreamHeaders } from "@/lib/api/route";
 
 export async function GET(
@@ -22,8 +21,6 @@ export async function GET(
 
     return NextResponse.json(app);
   } catch (e) {
-    // 401 от бэкенда (неверный/просроченный токен) отдаём клиенту как есть.
-    if (e instanceof ApiError) return errorResponse(e);
-    throw e;
+    return errorResponse(e);
   }
 }
