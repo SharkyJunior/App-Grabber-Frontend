@@ -5,10 +5,11 @@ import { useSearchStore } from "@/stores/useSearchStore";
 import { ResultCard } from "./ResultCard";
 import { useRouter } from "next/navigation";
 import { useEffect } from "react";
+import Image from "next/image";
 
 export function ResultsWidget({ className }: { className?: string }) {
   const router = useRouter();
-  const { searchResult, isSearching, searchError, clearResults, setQuery } =
+  const { searchResult, appGalleryPreview, isSearching, searchError, clearResults, setQuery } =
     useSearchStore();
 
   useEffect(() => {
@@ -35,6 +36,21 @@ export function ResultsWidget({ className }: { className?: string }) {
       <p className={cn("px-4 py-8 text-center text-muted-text", className)}>
         {searchError}
       </p>
+    );
+  }
+
+  if (appGalleryPreview) {
+    return (
+      <article className={cn("flex items-center gap-4 rounded-2xl border border-border bg-card p-4", className)}>
+        <Image src={appGalleryPreview.icon_url} alt="" width={64} height={64} unoptimized className="rounded-xl" />
+        <div className="min-w-0">
+          <h3 className="text-lg font-semibold">{appGalleryPreview.name}</h3>
+          <p className="mb-1 text-sm text-muted-text">AppGallery</p>
+          <a className="text-accent underline" href={appGalleryPreview.store_url} target="_blank" rel="noreferrer">
+            Открыть в магазине
+          </a>
+        </div>
+      </article>
     );
   }
 

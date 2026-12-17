@@ -39,10 +39,7 @@ export async function getApp(
   );
 
   if (res.status === 404) return null;
-  if (res.status === 401) throw await readError(res);
-  if (!res.ok) {
-    throw new Error(`Failed to fetch app ${packageName}: ${res.status}`);
-  }
+  if (!res.ok) throw await readError(res);
   return res.json() as Promise<App>;
 }
 

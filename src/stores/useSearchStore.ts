@@ -2,6 +2,7 @@
 import { create } from "zustand";
 import { persist, createJSONStorage } from "zustand/middleware";
 import type { AppSearchResult } from "@/lib/api/apps";
+import { isAppGalleryLink, type AppGalleryPreview } from "@/lib/api/appgallery";
 import { authFetch } from "@/lib/api/authFetch";
 import { readError } from "@/lib/api/client";
 import { normalizeSearchStores, type StoreName } from "@/lib/search-stores";
@@ -14,6 +15,7 @@ interface SearchState {
 
   // ephemeral
   searchResult: AppSearchResult | null;
+  appGalleryPreview: AppGalleryPreview | null;
   isSearching: boolean;
   searchError: string | null;
 
@@ -33,6 +35,7 @@ const initialState = {
   queryHistory: [] as string[],
   selectedStores: ["google_play"] as StoreName[],
   searchResult: null as AppSearchResult | null,
+  appGalleryPreview: null as AppGalleryPreview | null,
   isSearching: false,
   searchError: null as string | null,
 };
@@ -67,14 +70,14 @@ export const useSearchStore = create<SearchState>()(
       clearHistory: () => set({ queryHistory: [] }),
 
       clearResults: () =>
-        set({ searchResult: null, searchError: null, isSearching: false }),
+        set({ searchResult: null, appGalleryPreview: null, searchError: null, isSearching: false }),
 
       runSearch: async (q, stores) => {
         const trimmed = q.trim();
         if (!trimmed) return;
 
         const gen = ++searchGeneration;
-        set({ isSearching: true, searchError: null, searchResult: null });
+        set({ isSearching: true, searchError: null, searchResult: null, appGalleryPreview: null });
 
         try {
           const params = new URLSearchParams({
@@ -82,13 +85,23 @@ export const useSearchStore = create<SearchState>()(
             stores: normalizeSearchStores(stores).join(","),
           });
 
-          const res = await authFetch(`/api/search?${params}`);
+          const appGallery = isAppGalleryLink(trimmed);
+          const endpoint = appGallery
+            ? `/api/appgallery/preview?${new URLSearchParams({ url: trimmed })}`
+            : `/api/search?${params}`;
+          const res = await authFetch(endpoint);
 
           if (gen !== searchGeneration) return;
 
           if (!res.ok) {
             const { message } = await readError(res);
             if (gen === searchGeneration) set({ isSearching: false, searchError: message });
+            return;
+          }
+
+          if (appGallery) {
+            const preview = (await res.json()) as AppGalleryPreview;
+            if (gen === searchGeneration) set({ isSearching: false, appGalleryPreview: preview });
             return;
           }
 
