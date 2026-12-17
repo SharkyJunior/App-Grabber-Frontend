@@ -1,4 +1,5 @@
-import type { App } from "@/lib/api/apps";
+import { STORE_LABELS } from "@/components/widgets/AppDetail/types";
+import type { App, StoreKind } from "@/lib/api/apps";
 import type { CompareItem, CompareStatus } from "@/lib/api/compare";
 
 export type CompareFieldKey =
@@ -31,11 +32,6 @@ export const COMPARE_FIELDS: CompareField[] = [
 export type ComparableItem = CompareItem & {
   status: "ok";
   app: App;
-};
-
-const STORE_LABELS: Record<string, string> = {
-  google_play: "Google Play",
-  rustore: "RuStore",
 };
 
 export function compareItemKey(item: CompareItem): string {
@@ -106,7 +102,7 @@ export function formatRating(rating: number): string {
   return rating === 0 ? "нет оценок" : rating.toString().replace(".", ",");
 }
 
-export function getStoreLabel(store: string): string {
+export function getStoreLabel(store: StoreKind): string {
   return STORE_LABELS[store] ?? store;
 }
 

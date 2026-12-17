@@ -1,11 +1,11 @@
-import type { App } from "./apps";
+import type { App, StoreKind } from "./apps";
 import { authFetch } from "./authFetch";
 import { readError } from "./client";
 
 export type CompareStatus = "ok" | "not_found" | "unavailable";
 
 export type CompareItem = {
-  store: string;
+  store: StoreKind;
   package_name: string;
   added_at: string;
   status: CompareStatus;
