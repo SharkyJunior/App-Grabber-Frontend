@@ -24,7 +24,7 @@ export type CompareInputItem = {
 };
 
 export type FavoriteComparisonItem = {
-  store: string;
+  store: StoreKind;
   package_name: string;
 };
 
